@@ -34,6 +34,12 @@ jobs:
       - name: Prettier
         run: npm run lint:format
 
+      - name: Token boundary
+        run: npm run lint:tokens
+
+      - name: Contrast, every theme
+        run: npm run lint:contrast
+
   docs:
     name: Check documentation links
     runs-on: ubuntu-latest
