@@ -34,8 +34,8 @@ jobs:
       - name: Prettier
         run: npm run lint:format
 
-      - name: Token boundary
-        run: npm run lint:tokens
+      - name: Architecture boundaries
+        run: npm run lint:architecture
 
       - name: Contrast, every theme
         run: npm run lint:contrast
