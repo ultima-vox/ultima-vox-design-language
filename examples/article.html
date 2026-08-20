@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UVDL Article Template</title>
+    <meta
+      name="description"
+      content="The Article and Page templates of the Ultima Vox Design Language, shown on real prose."
+    />
+    <link rel="stylesheet" href="../packages/css/index.css" />
+    <script>
+      /*
+       * Applied before first paint, so an explicit choice never flashes the
+       * other theme. Without a stored choice the page follows the system.
+       */
+      const storedTheme = localStorage.getItem("uvdl-theme");
+      if (storedTheme === "light" || storedTheme === "dark") {
+        document.documentElement.dataset.theme = storedTheme;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="page page-has-sticky-header">
+      <a class="action action-neutral page-skip" href="#main">Skip to content</a>
+
+      <header class="header header-sticky header-elevated page-header">
+        <div class="container header-inner">
+          <a class="brand header-brand" href="index.html" aria-label="Ultima Vox homepage">
+            <span class="brand-mark icon icon-md" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Ultima Vox</span>
+              <span class="brand-tagline">Design Language</span>
+            </span>
+          </a>
+
+          <nav class="navigation header-navigation" aria-label="Primary">
+            <ul class="navigation-list" role="list">
+              <li class="navigation-item">
+                <a class="navigation-link" href="index.html">Overview</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="#main" aria-current="page">Article</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <button class="action action-neutral action-sm" type="button" data-theme-cycle>
+              Theme: system
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-main" id="main">
+        <div class="container page-section">
+          <!-- Template: Article — one continuous argument, plus its aside -->
+          <div class="article">
+            <article class="article-body">
+              <header class="article-header">
+                <span class="status status-info">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Decision record
+                </span>
+                <h1 class="text-display text-balance">Why the vocabulary stays small</h1>
+                <p class="article-meta text-small">
+                  <span>ADR-008</span>
+                  <span aria-hidden="true">·</span>
+                  <time datetime="2026-07-09">9 July 2026</time>
+                  <span aria-hidden="true">·</span>
+                  <span>4 minute read</span>
+                </p>
+              </header>
+
+              <p class="text-subtitle text-pretty">
+                Every design system grows. The question is whether it grows by decision or by
+                imitation, and the answer decides how long it stays learnable.
+              </p>
+
+              <h2 class="text-headline" id="pressure">The pressure to add</h2>
+
+              <p>
+                A team opens another system, sees a component UVDL does not have, and files an
+                issue. Nothing about that request is unreasonable. Repeated forty times, it produces
+                a vocabulary nobody can hold in their head, where three components solve the same
+                problem in three different ways and no document says which one is right.
+              </p>
+
+              <p>
+                UVDL answers this with a rule rather than with taste. An element must prove why it
+                cannot be expressed using the language that already exists.
+              </p>
+
+              <h2 class="text-headline" id="questions">Four questions</h2>
+
+              <p>Every candidate element faces the same four questions:</p>
+
+              <ul>
+                <li>Does it carry a single, independent interface responsibility?</li>
+                <li>Is it meaningful outside any one pattern?</li>
+                <li>Does it appear in at least three different patterns?</li>
+                <li>Can it be reproduced by combining or renaming existing elements?</li>
+              </ul>
+
+              <p>
+                A button fails the first question. It is an HTML implementation of
+                <em>initiating an interaction</em>, which UVDL already calls Action. A hero title
+                fails the second: it exists only inside a hero. A badge and a chip both fail the
+                fourth, because Status already describes the state of an object.
+              </p>
+
+              <blockquote>
+                Every new element must prove why it cannot be expressed using the existing language.
+              </blockquote>
+
+              <h2 class="text-headline" id="costs">What this costs</h2>
+
+              <p>
+                The cost is real. Sometimes a project wants a thing the language does not name, and
+                composing it from existing elements takes longer than adding a new one. That trade
+                is made deliberately: a language is worth more when a newcomer can learn all of it
+                than when it can express any single page slightly faster.
+              </p>
+
+              <figure>
+                <div
+                  class="media media-wide media-rounded media-placeholder"
+                  role="img"
+                  aria-label="Diagram placeholder"
+                ></div>
+                <figcaption class="media-caption">
+                  Eleven elements compose eight patterns, which compose four templates.
+                </figcaption>
+              </figure>
+
+              <h2 class="text-headline" id="redirect">Where the pressure goes instead</h2>
+
+              <p>
+                Refusing new elements does not make the need disappear, it redirects it. Most
+                requests turn out to be pattern requests, and patterns are cheap: they compose what
+                already exists and own only layout, spacing and responsive behaviour. The rest turn
+                out to be project-specific, which is exactly where a business-domain name like
+                <code>service-card</code> belongs.
+              </p>
+
+              <footer class="article-footer">
+                <p class="text-small">
+                  Read the full record in
+                  <a href="../adr/ADR-008-element-acceptance-criteria.md">ADR-008</a>.
+                </p>
+              </footer>
+            </article>
+
+            <aside class="article-aside" aria-labelledby="contents-title">
+              <div class="surface surface-card stack-sm">
+                <h2 class="text-label" id="contents-title">On this page</h2>
+                <nav class="navigation" aria-labelledby="contents-title">
+                  <ul class="navigation-list" role="list">
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#pressure">The pressure to add</a>
+                    </li>
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#questions">Four questions</a>
+                    </li>
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#costs">What this costs</a>
+                    </li>
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#redirect">Where the pressure goes</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer footer-inverse page-footer">
+        <div class="container footer-inner">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a class="brand brand-inverse" href="index.html" aria-label="Ultima Vox homepage">
+                <span class="brand-mark icon icon-md" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                </span>
+                <span class="brand-text">
+                  <span class="brand-name">Ultima Vox</span>
+                  <span class="brand-tagline">Decisions before Components</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-meta">
+            <p class="text-small">Ultima Vox Design Language, v0.5.0, MIT</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="example.js" defer></script>
+  </body>
+</html>

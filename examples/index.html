@@ -40,723 +40,701 @@
         border: 1px solid var(--border-default);
         border-radius: var(--radius-sm);
       }
-
-      .example-skip {
-        position: absolute;
-        inset-inline-start: var(--space-4);
-        inset-block-start: var(--space-4);
-        z-index: var(--z-modal);
-        transform: translateY(-200%);
-      }
-
-      .example-skip:focus-visible {
-        transform: translateY(0);
-      }
     </style>
   </head>
 
   <body>
-    <a class="action action-neutral example-skip" href="#main">Skip to content</a>
+    <div class="page page-has-sticky-header">
+      <a class="action action-neutral page-skip" href="#main">Skip to content</a>
 
-    <!-- Pattern: Header - Brand, Navigation, Action, Surface -->
-    <header class="header header-sticky header-elevated">
-      <div class="container header-inner">
-        <a class="brand header-brand" href="#main" aria-label="Ultima Vox homepage">
-          <span class="brand-mark icon icon-md" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="12" cy="12" r="10" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">Ultima Vox</span>
-            <span class="brand-tagline">Design Language</span>
-          </span>
-        </a>
-
-        <nav class="navigation header-navigation" aria-label="Primary">
-          <ul class="navigation-list" role="list">
-            <li class="navigation-item">
-              <a class="navigation-link" href="#main" aria-current="page">Overview</a>
-            </li>
-            <li class="navigation-item"><a class="navigation-link" href="#catalog">Catalog</a></li>
-            <li class="navigation-item"><a class="navigation-link" href="#pricing">Pricing</a></li>
-            <li class="navigation-item"><a class="navigation-link" href="#faq">FAQ</a></li>
-            <li class="navigation-item"><a class="navigation-link" href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="header-actions">
-          <button class="action action-neutral action-sm" type="button" data-theme-cycle>
-            Theme: system
-          </button>
-          <a class="action action-ghost action-sm" href="#elements">Elements</a>
-          <a class="action action-main action-sm" href="#contact">Start a project</a>
-        </div>
-      </div>
-    </header>
-
-    <main id="main">
-      <!-- Pattern: Hero - Surface, Media, Action, Status, Typography -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-content">
-            <span class="status status-success">
-              <span class="status-dot" aria-hidden="true"></span>
-              Version 0.4.0
+      <!-- Pattern: Header - Brand, Navigation, Action, Surface -->
+      <header class="header header-sticky header-elevated page-header">
+        <div class="container header-inner">
+          <a class="brand header-brand" href="#main" aria-label="Ultima Vox homepage">
+            <span class="brand-mark icon icon-md" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
             </span>
-            <h1 class="text-display text-balance">Decisions before Components</h1>
-            <p class="text-subtitle hero-copy text-pretty">
-              UVDL turns design intuition into structured, reusable and testable knowledge. This
-              page composes every element and pattern in the language, with no build step.
-            </p>
-            <div class="hero-actions">
-              <a class="action action-main action-lg" href="#catalog">See the patterns</a>
-              <a class="action action-neutral action-lg" href="#elements">See the elements</a>
-            </div>
-            <p class="hero-meta text-small">11 elements, 8 patterns, 0 dependencies</p>
-          </div>
-          <div class="hero-media">
-            <div
-              class="media media-wide media-rounded media-placeholder"
-              role="img"
-              aria-label="Product screenshot placeholder"
-            ></div>
+            <span class="brand-text">
+              <span class="brand-name">Ultima Vox</span>
+              <span class="brand-tagline">Design Language</span>
+            </span>
+          </a>
+
+          <nav class="navigation header-navigation" aria-label="Primary">
+            <ul class="navigation-list" role="list">
+              <li class="navigation-item">
+                <a class="navigation-link" href="#main" aria-current="page">Overview</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="#catalog">Catalog</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="#pricing">Pricing</a>
+              </li>
+              <li class="navigation-item"><a class="navigation-link" href="#faq">FAQ</a></li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="#contact">Contact</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <button class="action action-neutral action-sm" type="button" data-theme-cycle>
+              Theme: system
+            </button>
+            <a class="action action-ghost action-sm" href="#elements">Elements</a>
+            <a class="action action-main action-sm" href="#contact">Start a project</a>
           </div>
         </div>
-      </section>
+      </header>
 
-      <!-- Elements -->
-      <section class="section" id="elements">
-        <div class="container stack-lg">
-          <header class="stack-sm">
-            <h2 class="text-headline">Elements</h2>
-            <p class="text-subtitle">
-              Universal interface building blocks. The vocabulary is closed on purpose: a new
-              element must prove it cannot be expressed with the existing ones.
-            </p>
-          </header>
-
-          <!-- Element: Action -->
-          <article class="surface surface-card stack">
-            <h3 class="text-title">Action</h3>
-            <p class="text-body-muted">Initiates an interaction. Intent chooses the variant.</p>
-            <div class="cluster">
-              <button class="action action-main" type="button">Main</button>
-              <button class="action action-support" type="button">Support</button>
-              <button class="action action-neutral" type="button">Neutral</button>
-              <button class="action action-ghost" type="button">Ghost</button>
-              <button class="action action-danger" type="button">Danger</button>
-              <button class="action action-neutral" type="button" disabled>Disabled</button>
+      <main class="page-main landing" id="main">
+        <!-- Pattern: Hero - Surface, Media, Action, Status, Typography -->
+        <section class="hero">
+          <div class="container hero-inner">
+            <div class="hero-content">
+              <span class="status status-success">
+                <span class="status-dot" aria-hidden="true"></span>
+                Version 0.4.0
+              </span>
+              <h1 class="text-display text-balance">Decisions before Components</h1>
+              <p class="text-subtitle hero-copy text-pretty">
+                UVDL turns design intuition into structured, reusable and testable knowledge. This
+                page composes every element and pattern in the language, with no build step.
+              </p>
+              <div class="hero-actions">
+                <a class="action action-main action-lg" href="#catalog">See the patterns</a>
+                <a class="action action-neutral action-lg" href="#elements">See the elements</a>
+              </div>
+              <p class="hero-meta text-small">11 elements, 8 patterns, 0 dependencies</p>
             </div>
-            <div class="cluster">
-              <button class="action action-main action-sm" type="button">Small</button>
-              <button class="action action-main" type="button">Default</button>
-              <button class="action action-main action-lg" type="button">Large</button>
-            </div>
-          </article>
-
-          <!-- Elements: Status and Notice -->
-          <div class="grid grid-2">
-            <article class="surface surface-card stack">
-              <h3 class="text-title">Status</h3>
-              <p class="text-body-muted">Describes the state of an object. Never colour alone.</p>
-              <div class="cluster">
-                <span class="status status-success">
-                  <span class="status-dot" aria-hidden="true"></span>Available
-                </span>
-                <span class="status status-warning">
-                  <span class="status-dot" aria-hidden="true"></span>Low stock
-                </span>
-                <span class="status status-danger">
-                  <span class="status-dot" aria-hidden="true"></span>Sold out
-                </span>
-                <span class="status status-info">
-                  <span class="status-dot" aria-hidden="true"></span>Preorder
-                </span>
-                <span class="status status-neutral">
-                  <span class="status-dot" aria-hidden="true"></span>Archived
-                </span>
-              </div>
-            </article>
-
-            <article class="surface surface-card stack">
-              <h3 class="text-title">Notice</h3>
-              <p class="text-body-muted">Something the human should know now.</p>
-              <div class="notice notice-info">
-                <div class="notice-content">
-                  <strong class="notice-title">Draft status</strong>
-                  <p class="notice-text">Core may still change before v1.0.</p>
-                </div>
-              </div>
-              <div class="notice notice-warning" role="status">
-                <div class="notice-content">
-                  <strong class="notice-title">Limited time</strong>
-                  <p class="notice-text">The offer ends soon.</p>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Elements: Surface, Media, Icon -->
-          <div class="grid grid-3">
-            <article class="surface surface-card surface-elevated stack-sm">
-              <h3 class="text-title">Surface</h3>
-              <p class="text-body-muted">Groups related information.</p>
-            </article>
-
-            <article class="surface surface-card surface-muted stack-sm">
-              <h3 class="text-title">Media</h3>
+            <div class="hero-media">
               <div
-                class="media media-square media-rounded media-placeholder"
+                class="media media-wide media-rounded media-placeholder"
                 role="img"
-                aria-label="Image placeholder"
+                aria-label="Product screenshot placeholder"
               ></div>
-            </article>
+            </div>
+          </div>
+        </section>
 
-            <article class="surface surface-card surface-bordered stack-sm">
-              <h3 class="text-title">Icon</h3>
-              <p class="text-body-muted">Supports recognition. Does not replace text.</p>
+        <!-- Elements -->
+        <section class="section" id="elements">
+          <div class="container stack-lg">
+            <header class="stack-sm">
+              <h2 class="text-headline">Elements</h2>
+              <p class="text-subtitle">
+                Universal interface building blocks. The vocabulary is closed on purpose: a new
+                element must prove it cannot be expressed with the existing ones.
+              </p>
+            </header>
+
+            <!-- Element: Action -->
+            <article class="surface surface-card stack">
+              <h3 class="text-title">Action</h3>
+              <p class="text-body-muted">Initiates an interaction. Intent chooses the variant.</p>
               <div class="cluster">
-                <span class="icon icon-sm icon-muted" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="12" r="9" />
-                  </svg>
-                </span>
-                <span class="icon icon-md icon-success" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="12" r="9" />
-                  </svg>
-                </span>
-                <span class="icon icon-lg icon-danger" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="12" r="9" />
-                  </svg>
-                </span>
+                <button class="action action-main" type="button">Main</button>
+                <button class="action action-support" type="button">Support</button>
+                <button class="action action-neutral" type="button">Neutral</button>
+                <button class="action action-ghost" type="button">Ghost</button>
+                <button class="action action-danger" type="button">Danger</button>
+                <button class="action action-neutral" type="button" disabled>Disabled</button>
+              </div>
+              <div class="cluster">
+                <button class="action action-main action-sm" type="button">Small</button>
+                <button class="action action-main" type="button">Default</button>
+                <button class="action action-main action-lg" type="button">Large</button>
               </div>
             </article>
-          </div>
 
-          <!-- Element: Dialog -->
-          <article class="surface surface-card stack">
-            <h3 class="text-title">Dialog</h3>
-            <p class="text-body-muted">
-              Moves the human into a focused context. Use only when interruption is justified.
-            </p>
-            <div class="cluster">
-              <button class="action action-neutral" type="button" data-dialog-open="example-dialog">
-                Open dialog
-              </button>
-            </div>
-          </article>
-
-          <dialog class="dialog" id="example-dialog" aria-labelledby="example-dialog-title">
-            <div class="dialog-panel">
-              <header class="dialog-header">
-                <div>
-                  <h2 class="dialog-title" id="example-dialog-title">Confirm the decision</h2>
-                  <p class="dialog-description">This is a native dialog element.</p>
+            <!-- Elements: Status and Notice -->
+            <div class="grid grid-2">
+              <article class="surface surface-card stack">
+                <h3 class="text-title">Status</h3>
+                <p class="text-body-muted">Describes the state of an object. Never colour alone.</p>
+                <div class="cluster">
+                  <span class="status status-success">
+                    <span class="status-dot" aria-hidden="true"></span>Available
+                  </span>
+                  <span class="status status-warning">
+                    <span class="status-dot" aria-hidden="true"></span>Low stock
+                  </span>
+                  <span class="status status-danger">
+                    <span class="status-dot" aria-hidden="true"></span>Sold out
+                  </span>
+                  <span class="status status-info">
+                    <span class="status-dot" aria-hidden="true"></span>Preorder
+                  </span>
+                  <span class="status status-neutral">
+                    <span class="status-dot" aria-hidden="true"></span>Archived
+                  </span>
                 </div>
-                <button class="dialog-close" type="button" data-dialog-close aria-label="Close">
-                  &times;
-                </button>
-              </header>
-              <div class="dialog-body">
-                <p class="text-body">
-                  Focus trapping, Escape handling and the backdrop come from the browser. UVDL only
-                  supplies the appearance.
-                </p>
-              </div>
-              <footer class="dialog-footer">
-                <button class="action action-neutral" type="button" data-dialog-close>
-                  Cancel
-                </button>
-                <button class="action action-main" type="button" data-dialog-close>Confirm</button>
-              </footer>
+              </article>
+
+              <article class="surface surface-card stack">
+                <h3 class="text-title">Notice</h3>
+                <p class="text-body-muted">Something the human should know now.</p>
+                <div class="notice notice-info">
+                  <div class="notice-content">
+                    <strong class="notice-title">Draft status</strong>
+                    <p class="notice-text">Core may still change before v1.0.</p>
+                  </div>
+                </div>
+                <div class="notice notice-warning" role="status">
+                  <div class="notice-content">
+                    <strong class="notice-title">Limited time</strong>
+                    <p class="notice-text">The offer ends soon.</p>
+                  </div>
+                </div>
+              </article>
             </div>
-          </dialog>
 
-          <!-- Foundation: tokens -->
-          <article class="surface surface-card stack">
-            <h3 class="text-title">Foundation tokens</h3>
-            <p class="text-body-muted example-note">
-              Semantic names, no brand prefix. A project overrides these by redeclaring them outside
-              a cascade layer.
-            </p>
-            <div class="example-swatch">
-              <div class="stack-sm">
-                <div class="example-swatch-chip" style="background: var(--surface-page)"></div>
-                <span class="text-caption">--surface-page</span>
-              </div>
-              <div class="stack-sm">
-                <div class="example-swatch-chip" style="background: var(--surface-muted)"></div>
-                <span class="text-caption">--surface-muted</span>
-              </div>
-              <div class="stack-sm">
-                <div class="example-swatch-chip" style="background: var(--surface-inverse)"></div>
-                <span class="text-caption">--surface-inverse</span>
-              </div>
-              <div class="stack-sm">
-                <div class="example-swatch-chip" style="background: var(--action-primary-bg)"></div>
-                <span class="text-caption">--action-primary-bg</span>
-              </div>
-              <div class="stack-sm">
-                <div class="example-swatch-chip" style="background: var(--success)"></div>
-                <span class="text-caption">--success</span>
-              </div>
-              <div class="stack-sm">
-                <div class="example-swatch-chip" style="background: var(--danger)"></div>
-                <span class="text-caption">--danger</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+            <!-- Elements: Surface, Media, Icon -->
+            <div class="grid grid-3">
+              <article class="surface surface-card surface-elevated stack-sm">
+                <h3 class="text-title">Surface</h3>
+                <p class="text-body-muted">Groups related information.</p>
+              </article>
 
-      <!-- Pattern: Catalog -->
-      <section class="catalog catalog-muted" id="catalog">
-        <div class="container catalog-inner">
-          <header class="catalog-header">
-            <h2 class="text-headline">Catalog</h2>
-            <p class="text-subtitle">Scan, compare and choose from a collection.</p>
-          </header>
-
-          <div class="catalog-toolbar">
-            <span class="text-small">3 results</span>
-            <div class="field">
-              <label class="field-label" for="catalog-sort">Sort by</label>
-              <select class="field-control" id="catalog-sort" name="sort">
-                <option>Relevance</option>
-                <option>Name</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="catalog-grid">
-            <article class="surface surface-card catalog-card">
-              <div class="catalog-card-media">
+              <article class="surface surface-card surface-muted stack-sm">
+                <h3 class="text-title">Media</h3>
                 <div
-                  class="media media-landscape media-placeholder"
+                  class="media media-square media-rounded media-placeholder"
                   role="img"
-                  aria-label="Product image placeholder"
+                  aria-label="Image placeholder"
                 ></div>
-                <span class="status status-success catalog-card-status">
-                  <span class="status-dot" aria-hidden="true"></span>In stock
-                </span>
-              </div>
-              <div class="catalog-card-body">
-                <div class="catalog-card-content">
-                  <h3 class="text-title">Foundation kit</h3>
-                  <p class="text-body-muted">Tokens, base, typography and layout.</p>
-                </div>
-                <p class="catalog-card-meta text-small">5 files</p>
-                <div class="catalog-card-actions">
-                  <a class="action action-main action-sm" href="#main">Details</a>
-                  <a class="action action-ghost action-sm" href="#main">Compare</a>
-                </div>
-              </div>
-            </article>
+              </article>
 
-            <article class="surface surface-card catalog-card">
-              <div class="catalog-card-media">
-                <div
-                  class="media media-landscape media-placeholder"
-                  role="img"
-                  aria-label="Product image placeholder"
-                ></div>
-                <span class="status status-warning catalog-card-status">
-                  <span class="status-dot" aria-hidden="true"></span>Draft
-                </span>
-              </div>
-              <div class="catalog-card-body">
-                <div class="catalog-card-content">
-                  <h3 class="text-title">Element set</h3>
-                  <p class="text-body-muted">Eleven universal interface responsibilities.</p>
-                </div>
-                <p class="catalog-card-meta text-small">11 files</p>
-                <div class="catalog-card-actions">
-                  <a class="action action-main action-sm" href="#main">Details</a>
-                  <a class="action action-ghost action-sm" href="#main">Compare</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="surface surface-card catalog-card">
-              <div class="catalog-card-media">
-                <div
-                  class="media media-landscape media-placeholder"
-                  role="img"
-                  aria-label="Product image placeholder"
-                ></div>
-                <span class="status status-info catalog-card-status">
-                  <span class="status-dot" aria-hidden="true"></span>Planned
-                </span>
-              </div>
-              <div class="catalog-card-body">
-                <div class="catalog-card-content">
-                  <h3 class="text-title">Template set</h3>
-                  <p class="text-body-muted">Page-level compositions, arriving in v0.5.</p>
-                </div>
-                <p class="catalog-card-meta text-small">Not shipped</p>
-                <div class="catalog-card-actions">
-                  <a class="action action-neutral action-sm" href="#main">Details</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pattern: Pricing -->
-      <section class="pricing" id="pricing">
-        <div class="container pricing-inner">
-          <header class="pricing-header">
-            <h2 class="text-headline">Pricing</h2>
-            <p class="text-subtitle">Compare offers and choose a commitment level.</p>
-          </header>
-
-          <div class="pricing-grid">
-            <article class="surface surface-card pricing-card">
-              <header class="pricing-card-header">
-                <h3 class="text-title">Open</h3>
-                <p class="text-body-muted">Use the language as it is.</p>
-              </header>
-              <p class="pricing-price">
-                <span class="pricing-price-value">Free</span>
-                <span class="pricing-price-meta">MIT licence</span>
-              </p>
-              <ul class="pricing-features" role="list">
-                <li class="pricing-feature">
-                  <span class="icon icon-sm icon-success" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </span>
-                  All elements and patterns
-                </li>
-                <li class="pricing-feature">
-                  <span class="icon icon-sm icon-success" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </span>
-                  Every decision record
-                </li>
-              </ul>
-              <div class="pricing-actions">
-                <a class="action action-neutral action-block" href="#main">Read the docs</a>
-              </div>
-            </article>
-
-            <article class="surface surface-card pricing-card pricing-card-featured">
-              <header class="pricing-card-header">
-                <h3 class="text-title">Reference</h3>
-                <span class="status status-info">
-                  <span class="status-dot" aria-hidden="true"></span>Recommended
-                </span>
-                <p class="text-body-muted">Adopt UVDL on a real project.</p>
-              </header>
-              <p class="pricing-price">
-                <span class="pricing-price-value">Contact</span>
-                <span class="pricing-price-meta">per project</span>
-              </p>
-              <ul class="pricing-features" role="list">
-                <li class="pricing-feature">
-                  <span class="icon icon-sm icon-success" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </span>
-                  Everything in Open
-                </li>
-                <li class="pricing-feature">
-                  <span class="icon icon-sm icon-success" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </span>
-                  Decisions reviewed against your product
-                </li>
-              </ul>
-              <div class="pricing-actions">
-                <a class="action action-main action-block" href="#contact">Start a project</a>
-              </div>
-            </article>
-
-            <article class="surface surface-card pricing-card">
-              <header class="pricing-card-header">
-                <h3 class="text-title">Lab</h3>
-                <p class="text-body-muted">Unvalidated research.</p>
-              </header>
-              <p class="pricing-price">
-                <span class="pricing-price-value">Not released</span>
-                <span class="pricing-price-meta">backlog only</span>
-              </p>
-              <ul class="pricing-features" role="list">
-                <li class="pricing-feature">
+              <article class="surface surface-card surface-bordered stack-sm">
+                <h3 class="text-title">Icon</h3>
+                <p class="text-body-muted">Supports recognition. Does not replace text.</p>
+                <div class="cluster">
                   <span class="icon icon-sm icon-muted" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <circle cx="12" cy="12" r="9" />
                     </svg>
                   </span>
-                  Intent engine, compiler, linter
-                </li>
-              </ul>
-              <div class="pricing-actions">
-                <a class="action action-ghost action-block" href="#main">See the backlog</a>
+                  <span class="icon icon-md icon-success" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="12" cy="12" r="9" />
+                    </svg>
+                  </span>
+                  <span class="icon icon-lg icon-danger" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="12" cy="12" r="9" />
+                    </svg>
+                  </span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Element: Dialog -->
+            <article class="surface surface-card stack">
+              <h3 class="text-title">Dialog</h3>
+              <p class="text-body-muted">
+                Moves the human into a focused context. Use only when interruption is justified.
+              </p>
+              <div class="cluster">
+                <button
+                  class="action action-neutral"
+                  type="button"
+                  data-dialog-open="example-dialog"
+                >
+                  Open dialog
+                </button>
+              </div>
+            </article>
+
+            <dialog class="dialog" id="example-dialog" aria-labelledby="example-dialog-title">
+              <div class="dialog-panel">
+                <header class="dialog-header">
+                  <div>
+                    <h2 class="dialog-title" id="example-dialog-title">Confirm the decision</h2>
+                    <p class="dialog-description">This is a native dialog element.</p>
+                  </div>
+                  <button class="dialog-close" type="button" data-dialog-close aria-label="Close">
+                    &times;
+                  </button>
+                </header>
+                <div class="dialog-body">
+                  <p class="text-body">
+                    Focus trapping, Escape handling and the backdrop come from the browser. UVDL
+                    only supplies the appearance.
+                  </p>
+                </div>
+                <footer class="dialog-footer">
+                  <button class="action action-neutral" type="button" data-dialog-close>
+                    Cancel
+                  </button>
+                  <button class="action action-main" type="button" data-dialog-close>
+                    Confirm
+                  </button>
+                </footer>
+              </div>
+            </dialog>
+
+            <!-- Foundation: tokens -->
+            <article class="surface surface-card stack">
+              <h3 class="text-title">Foundation tokens</h3>
+              <p class="text-body-muted example-note">
+                Semantic names, no brand prefix. A project overrides these by redeclaring them
+                outside a cascade layer.
+              </p>
+              <div class="example-swatch">
+                <div class="stack-sm">
+                  <div class="example-swatch-chip" style="background: var(--surface-page)"></div>
+                  <span class="text-caption">--surface-page</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="example-swatch-chip" style="background: var(--surface-muted)"></div>
+                  <span class="text-caption">--surface-muted</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="example-swatch-chip" style="background: var(--surface-inverse)"></div>
+                  <span class="text-caption">--surface-inverse</span>
+                </div>
+                <div class="stack-sm">
+                  <div
+                    class="example-swatch-chip"
+                    style="background: var(--action-primary-bg)"
+                  ></div>
+                  <span class="text-caption">--action-primary-bg</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="example-swatch-chip" style="background: var(--success)"></div>
+                  <span class="text-caption">--success</span>
+                </div>
+                <div class="stack-sm">
+                  <div class="example-swatch-chip" style="background: var(--danger)"></div>
+                  <span class="text-caption">--danger</span>
+                </div>
               </div>
             </article>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Pattern: FAQ -->
-      <section class="faq faq-muted" id="faq">
-        <div class="container faq-inner faq-layout-split">
-          <header class="faq-header">
-            <h2 class="text-headline">FAQ</h2>
-            <p class="text-subtitle">Resolve doubts and reduce decision friction.</p>
-          </header>
+        <!-- Pattern: Catalog -->
+        <section class="catalog catalog-muted" id="catalog">
+          <div class="container catalog-inner">
+            <header class="catalog-header">
+              <h2 class="text-headline">Catalog</h2>
+              <p class="text-subtitle">Scan, compare and choose from a collection.</p>
+            </header>
 
-          <div class="faq-list">
-            <details class="disclosure">
-              <summary class="disclosure-summary">
-                Is UVDL a CSS framework?
-                <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
-              </summary>
-              <div class="disclosure-content">
-                No. The CSS package implements the language. The language itself is the decisions.
+            <div class="catalog-toolbar">
+              <span class="text-small">3 results</span>
+              <div class="field">
+                <label class="field-label" for="catalog-sort">Sort by</label>
+                <select class="field-control" id="catalog-sort" name="sort">
+                  <option>Relevance</option>
+                  <option>Name</option>
+                </select>
               </div>
-            </details>
+            </div>
 
-            <details class="disclosure">
-              <summary class="disclosure-summary">
-                Why is there no build step?
-                <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
-              </summary>
-              <div class="disclosure-content">
-                ADR-003. Automation appears after repeated practical pain, not before it.
-              </div>
-            </details>
+            <div class="catalog-grid">
+              <article class="surface surface-card catalog-card">
+                <div class="catalog-card-media">
+                  <div
+                    class="media media-landscape media-placeholder"
+                    role="img"
+                    aria-label="Product image placeholder"
+                  ></div>
+                  <span class="status status-success catalog-card-status">
+                    <span class="status-dot" aria-hidden="true"></span>In stock
+                  </span>
+                </div>
+                <div class="catalog-card-body">
+                  <div class="catalog-card-content">
+                    <h3 class="text-title">Foundation kit</h3>
+                    <p class="text-body-muted">Tokens, base, typography and layout.</p>
+                  </div>
+                  <p class="catalog-card-meta text-small">5 files</p>
+                  <div class="catalog-card-actions">
+                    <a class="action action-main action-sm" href="#main">Details</a>
+                    <a class="action action-ghost action-sm" href="#main">Compare</a>
+                  </div>
+                </div>
+              </article>
 
-            <details class="disclosure">
-              <summary class="disclosure-summary">
-                How do I override a UVDL style?
-                <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
-              </summary>
-              <div class="disclosure-content">
-                Write ordinary CSS outside a cascade layer. Unlayered rules beat every layer.
-              </div>
-            </details>
+              <article class="surface surface-card catalog-card">
+                <div class="catalog-card-media">
+                  <div
+                    class="media media-landscape media-placeholder"
+                    role="img"
+                    aria-label="Product image placeholder"
+                  ></div>
+                  <span class="status status-warning catalog-card-status">
+                    <span class="status-dot" aria-hidden="true"></span>Draft
+                  </span>
+                </div>
+                <div class="catalog-card-body">
+                  <div class="catalog-card-content">
+                    <h3 class="text-title">Element set</h3>
+                    <p class="text-body-muted">Eleven universal interface responsibilities.</p>
+                  </div>
+                  <p class="catalog-card-meta text-small">11 files</p>
+                  <div class="catalog-card-actions">
+                    <a class="action action-main action-sm" href="#main">Details</a>
+                    <a class="action action-ghost action-sm" href="#main">Compare</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="surface surface-card catalog-card">
+                <div class="catalog-card-media">
+                  <div
+                    class="media media-landscape media-placeholder"
+                    role="img"
+                    aria-label="Product image placeholder"
+                  ></div>
+                  <span class="status status-info catalog-card-status">
+                    <span class="status-dot" aria-hidden="true"></span>Planned
+                  </span>
+                </div>
+                <div class="catalog-card-body">
+                  <div class="catalog-card-content">
+                    <h3 class="text-title">Template set</h3>
+                    <p class="text-body-muted">Page-level compositions, arriving in v0.5.</p>
+                  </div>
+                  <p class="catalog-card-meta text-small">Not shipped</p>
+                  <div class="catalog-card-actions">
+                    <a class="action action-neutral action-sm" href="#main">Details</a>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Patterns: Contact and Form -->
-      <section class="contact" id="contact">
-        <div class="container contact-inner">
-          <header class="contact-header">
-            <h2 class="text-headline">Contact</h2>
-            <p class="text-subtitle">Choose a communication path or submit a request.</p>
-          </header>
+        <!-- Pattern: Pricing -->
+        <section class="pricing" id="pricing">
+          <div class="container pricing-inner">
+            <header class="pricing-header">
+              <h2 class="text-headline">Pricing</h2>
+              <p class="text-subtitle">Compare offers and choose a commitment level.</p>
+            </header>
 
-          <div class="contact-layout">
-            <div class="contact-info">
-              <ul class="contact-list" role="list">
-                <li class="contact-item">
-                  <span class="icon icon-md icon-surface" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </span>
-                  <span class="contact-item-content">
-                    <span class="text-label">Email</span>
-                    <a class="text-body" href="mailto:hello@example.com">hello@example.com</a>
-                  </span>
-                </li>
-                <li class="contact-item">
-                  <span class="icon icon-md icon-surface" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <circle cx="12" cy="12" r="9" />
-                    </svg>
-                  </span>
-                  <span class="contact-item-content">
-                    <span class="text-label">Repository</span>
-                    <span class="text-body contact-muted">
-                      ultima-vox/ultima-vox-design-language
+            <div class="pricing-grid">
+              <article class="surface surface-card pricing-card">
+                <header class="pricing-card-header">
+                  <h3 class="text-title">Open</h3>
+                  <p class="text-body-muted">Use the language as it is.</p>
+                </header>
+                <p class="pricing-price">
+                  <span class="pricing-price-value">Free</span>
+                  <span class="pricing-price-meta">MIT licence</span>
+                </p>
+                <ul class="pricing-features" role="list">
+                  <li class="pricing-feature">
+                    <span class="icon icon-sm icon-success" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
                     </span>
+                    All elements and patterns
+                  </li>
+                  <li class="pricing-feature">
+                    <span class="icon icon-sm icon-success" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    Every decision record
+                  </li>
+                </ul>
+                <div class="pricing-actions">
+                  <a class="action action-neutral action-block" href="#main">Read the docs</a>
+                </div>
+              </article>
+
+              <article class="surface surface-card pricing-card pricing-card-featured">
+                <header class="pricing-card-header">
+                  <h3 class="text-title">Reference</h3>
+                  <span class="status status-info">
+                    <span class="status-dot" aria-hidden="true"></span>Recommended
                   </span>
-                </li>
-              </ul>
-            </div>
+                  <p class="text-body-muted">Adopt UVDL on a real project.</p>
+                </header>
+                <p class="pricing-price">
+                  <span class="pricing-price-value">Contact</span>
+                  <span class="pricing-price-meta">per project</span>
+                </p>
+                <ul class="pricing-features" role="list">
+                  <li class="pricing-feature">
+                    <span class="icon icon-sm icon-success" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    Everything in Open
+                  </li>
+                  <li class="pricing-feature">
+                    <span class="icon icon-sm icon-success" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    Decisions reviewed against your product
+                  </li>
+                </ul>
+                <div class="pricing-actions">
+                  <a class="action action-main action-block" href="#contact">Start a project</a>
+                </div>
+              </article>
 
-            <form class="form contact-form" action="#" method="post" novalidate>
-              <div class="form-section">
-                <div class="form-grid">
-                  <div class="field">
-                    <label class="field-label" for="name">
-                      Name <span class="field-required" aria-hidden="true">*</span>
-                    </label>
+              <article class="surface surface-card pricing-card">
+                <header class="pricing-card-header">
+                  <h3 class="text-title">Lab</h3>
+                  <p class="text-body-muted">Unvalidated research.</p>
+                </header>
+                <p class="pricing-price">
+                  <span class="pricing-price-value">Not released</span>
+                  <span class="pricing-price-meta">backlog only</span>
+                </p>
+                <ul class="pricing-features" role="list">
+                  <li class="pricing-feature">
+                    <span class="icon icon-sm icon-muted" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    Intent engine, compiler, linter
+                  </li>
+                </ul>
+                <div class="pricing-actions">
+                  <a class="action action-ghost action-block" href="#main">See the backlog</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pattern: FAQ -->
+        <section class="faq faq-muted" id="faq">
+          <div class="container faq-inner faq-layout-split">
+            <header class="faq-header">
+              <h2 class="text-headline">FAQ</h2>
+              <p class="text-subtitle">Resolve doubts and reduce decision friction.</p>
+            </header>
+
+            <div class="faq-list">
+              <details class="disclosure">
+                <summary class="disclosure-summary">
+                  Is UVDL a CSS framework?
+                  <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
+                </summary>
+                <div class="disclosure-content">
+                  No. The CSS package implements the language. The language itself is the decisions.
+                </div>
+              </details>
+
+              <details class="disclosure">
+                <summary class="disclosure-summary">
+                  Why is there no build step?
+                  <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
+                </summary>
+                <div class="disclosure-content">
+                  ADR-003. Automation appears after repeated practical pain, not before it.
+                </div>
+              </details>
+
+              <details class="disclosure">
+                <summary class="disclosure-summary">
+                  How do I override a UVDL style?
+                  <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
+                </summary>
+                <div class="disclosure-content">
+                  Write ordinary CSS outside a cascade layer. Unlayered rules beat every layer.
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- Patterns: Contact and Form -->
+        <section class="contact" id="contact">
+          <div class="container contact-inner">
+            <header class="contact-header">
+              <h2 class="text-headline">Contact</h2>
+              <p class="text-subtitle">Choose a communication path or submit a request.</p>
+            </header>
+
+            <div class="contact-layout">
+              <div class="contact-info">
+                <ul class="contact-list" role="list">
+                  <li class="contact-item">
+                    <span class="icon icon-md icon-surface" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    <span class="contact-item-content">
+                      <span class="text-label">Email</span>
+                      <a class="text-body" href="mailto:hello@example.com">hello@example.com</a>
+                    </span>
+                  </li>
+                  <li class="contact-item">
+                    <span class="icon icon-md icon-surface" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="9" />
+                      </svg>
+                    </span>
+                    <span class="contact-item-content">
+                      <span class="text-label">Repository</span>
+                      <span class="text-body contact-muted">
+                        ultima-vox/ultima-vox-design-language
+                      </span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <form class="form contact-form" action="#" method="post" novalidate>
+                <div class="form-section">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label class="field-label" for="name">
+                        Name <span class="field-required" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        class="field-control"
+                        id="name"
+                        name="name"
+                        type="text"
+                        required
+                        autocomplete="name"
+                      />
+                    </div>
+
+                    <div class="field">
+                      <label class="field-label" for="email">
+                        Email <span class="field-required" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        class="field-control"
+                        id="email"
+                        name="email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        aria-describedby="email-hint"
+                      />
+                      <p class="field-hint" id="email-hint">Used only to reply.</p>
+                    </div>
+                  </div>
+
+                  <div class="field field-error">
+                    <label class="field-label" for="phone">Phone</label>
                     <input
                       class="field-control"
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      autocomplete="name"
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                      aria-invalid="true"
+                      aria-describedby="phone-error"
                     />
+                    <p class="field-message field-message-error" id="phone-error">
+                      Enter a phone number in international format.
+                    </p>
                   </div>
 
                   <div class="field">
-                    <label class="field-label" for="email">
-                      Email <span class="field-required" aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      class="field-control"
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      autocomplete="email"
-                      aria-describedby="email-hint"
-                    />
-                    <p class="field-hint" id="email-hint">Used only to reply.</p>
+                    <label class="field-label" for="message">Message</label>
+                    <textarea class="field-control" id="message" name="message" rows="4"></textarea>
                   </div>
+
+                  <label class="choice" for="consent">
+                    <input class="choice-control" id="consent" name="consent" type="checkbox" />
+                    <span class="choice-label">I agree to be contacted about this request.</span>
+                  </label>
                 </div>
 
-                <div class="field field-error">
-                  <label class="field-label" for="phone">Phone</label>
-                  <input
-                    class="field-control"
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    aria-invalid="true"
-                    aria-describedby="phone-error"
-                  />
-                  <p class="field-message field-message-error" id="phone-error">
-                    Enter a phone number in international format.
-                  </p>
+                <div class="form-actions form-actions-end contact-actions">
+                  <button class="action action-ghost" type="reset">Clear</button>
+                  <button class="action action-main" type="submit">Send request</button>
                 </div>
 
-                <div class="field">
-                  <label class="field-label" for="message">Message</label>
-                  <textarea class="field-control" id="message" name="message" rows="4"></textarea>
-                </div>
-
-                <label class="choice" for="consent">
-                  <input class="choice-control" id="consent" name="consent" type="checkbox" />
-                  <span class="choice-label">I agree to be contacted about this request.</span>
-                </label>
-              </div>
-
-              <div class="form-actions form-actions-end contact-actions">
-                <button class="action action-ghost" type="reset">Clear</button>
-                <button class="action action-main" type="submit">Send request</button>
-              </div>
-
-              <p class="form-note">Required fields are marked with an asterisk.</p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Pattern: Footer -->
-    <footer class="footer footer-inverse">
-      <div class="container footer-inner">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <a class="brand brand-inverse" href="#main" aria-label="Ultima Vox homepage">
-              <span class="brand-mark icon icon-md" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <circle cx="12" cy="12" r="10" />
-                </svg>
-              </span>
-              <span class="brand-text">
-                <span class="brand-name">Ultima Vox</span>
-                <span class="brand-tagline">Decisions before Components</span>
-              </span>
-            </a>
-          </div>
-
-          <div class="footer-navigation">
-            <div class="footer-group">
-              <h2 class="footer-title text-label">Language</h2>
-              <nav class="navigation navigation-inverse" aria-label="Language">
-                <ul class="navigation-list" role="list">
-                  <li class="navigation-item">
-                    <a class="navigation-link" href="#elements">Elements</a>
-                  </li>
-                  <li class="navigation-item">
-                    <a class="navigation-link" href="#catalog">Patterns</a>
-                  </li>
-                </ul>
-              </nav>
-            </div>
-
-            <div class="footer-group">
-              <h2 class="footer-title text-label">Process</h2>
-              <nav class="navigation navigation-inverse" aria-label="Process">
-                <ul class="navigation-list" role="list">
-                  <li class="navigation-item"><a class="navigation-link" href="#faq">FAQ</a></li>
-                  <li class="navigation-item">
-                    <a class="navigation-link" href="#contact">Contact</a>
-                  </li>
-                </ul>
-              </nav>
+                <p class="form-note">Required fields are marked with an asterisk.</p>
+              </form>
             </div>
           </div>
+        </section>
+        <!-- Template: Landing — the closing repeat of the page's one decision -->
+        <section class="landing-closing">
+          <div class="container landing-closing-inner">
+            <h2 class="text-headline text-inverse text-balance">Decisions before Components</h2>
+            <p class="text-subtitle text-inverse text-pretty">
+              Read the decision records before the CSS. The CSS is downstream of them.
+            </p>
+            <div class="landing-closing-actions">
+              <a class="action action-main action-lg" href="article.html"
+                >Read the article template</a
+              >
+              <a class="action action-neutral action-lg" href="#contact">Contact</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Pattern: Footer -->
+      <footer class="footer footer-inverse page-footer">
+        <div class="container footer-inner">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a class="brand brand-inverse" href="#main" aria-label="Ultima Vox homepage">
+                <span class="brand-mark icon icon-md" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                </span>
+                <span class="brand-text">
+                  <span class="brand-name">Ultima Vox</span>
+                  <span class="brand-tagline">Decisions before Components</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="footer-navigation">
+              <div class="footer-group">
+                <h2 class="footer-title text-label">Language</h2>
+                <nav class="navigation navigation-inverse" aria-label="Language">
+                  <ul class="navigation-list" role="list">
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#elements">Elements</a>
+                    </li>
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#catalog">Patterns</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+
+              <div class="footer-group">
+                <h2 class="footer-title text-label">Process</h2>
+                <nav class="navigation navigation-inverse" aria-label="Process">
+                  <ul class="navigation-list" role="list">
+                    <li class="navigation-item"><a class="navigation-link" href="#faq">FAQ</a></li>
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="#contact">Contact</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-meta">
+            <p class="text-small">Ultima Vox Design Language, v0.4.0, MIT</p>
+          </div>
         </div>
+      </footer>
+    </div>
 
-        <div class="footer-meta">
-          <p class="text-small">Ultima Vox Design Language, v0.4.0, MIT</p>
-        </div>
-      </div>
-    </footer>
-
-    <script>
-      /* Example-page wiring only. UVDL ships no JavaScript. */
-      document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
-        trigger.addEventListener("click", () => {
-          const target = document.getElementById(trigger.dataset.dialogOpen);
-          if (target) target.showModal();
-        });
-      });
-
-      const themeCycle = ["system", "light", "dark"];
-
-      document.querySelectorAll("[data-theme-cycle]").forEach((button) => {
-        const label = () => {
-          const current = document.documentElement.dataset.theme || "system";
-          button.textContent = `Theme: ${current}`;
-          button.setAttribute("aria-label", `Colour theme: ${current}. Activate to change.`);
-        };
-
-        label();
-
-        button.addEventListener("click", () => {
-          const current = document.documentElement.dataset.theme || "system";
-          const next = themeCycle[(themeCycle.indexOf(current) + 1) % themeCycle.length];
-
-          if (next === "system") {
-            delete document.documentElement.dataset.theme;
-            localStorage.removeItem("uvdl-theme");
-          } else {
-            document.documentElement.dataset.theme = next;
-            localStorage.setItem("uvdl-theme", next);
-          }
-
-          label();
-        });
-      });
-
-      document.querySelectorAll("[data-dialog-close]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const target = button.closest("dialog");
-          if (target) target.close();
-        });
-      });
-    </script>
+    <script src="example.js" defer></script>
   </body>
 </html>
