@@ -4,7 +4,7 @@
 **Version:** 0.3.0 CSS Tokens MVP  
 **Last Updated:** 2026-07-09  
 **Depends on:** UVDL-010, UVDL-011, UVDL-012, ADR-003  
-**Related:** `packages/css/tokens.css`  
+**Related:** `packages/css/tokens.css`
 
 ## Purpose
 
@@ -100,6 +100,6 @@ Manual CSS tokens allow UVDL to be applied to `mechaniki.ru` immediately without
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.3.0 | 2026-07-09 | Initial CSS token model MVP |
+| Version | Date       | Changes                     |
+| ------- | ---------- | --------------------------- |
+| 0.3.0   | 2026-07-09 | Initial CSS token model MVP |

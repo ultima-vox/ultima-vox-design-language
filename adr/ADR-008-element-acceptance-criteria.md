@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.4.0 Architecture  
+**Version:** 0.4.0 Architecture
 
 ## Context
 
@@ -81,19 +81,19 @@ A new Element must not be reproducible by combining or renaming existing Element
 
 Examples:
 
-| Candidate | Existing UVDL Element |
-|---|---|
-| Button | Action |
-| Card | Surface |
-| Badge | Status |
-| Chip | Status |
-| Menu | Navigation |
-| Tabs | Navigation |
-| Breadcrumbs | Navigation |
-| Accordion | Disclosure |
-| Modal | Dialog |
-| Toast | Notice |
-| Avatar | Media |
+| Candidate   | Existing UVDL Element |
+| ----------- | --------------------- |
+| Button      | Action                |
+| Card        | Surface               |
+| Badge       | Status                |
+| Chip        | Status                |
+| Menu        | Navigation            |
+| Tabs        | Navigation            |
+| Breadcrumbs | Navigation            |
+| Accordion   | Disclosure            |
+| Modal       | Dialog                |
+| Toast       | Notice                |
+| Avatar      | Media                 |
 
 If an existing Element already expresses the same responsibility, no new Element should be created.
 

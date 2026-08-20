@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.3.0 CSS MVP  
+**Version:** 0.3.0 CSS MVP
 
 ## Context
 
@@ -75,7 +75,7 @@ It defines universal brand presentation classes such as:
 
 ```html
 <a class="brand" href="/" aria-label="Homepage">
-  <img class="brand-mark" src="/logo.svg" alt="">
+  <img class="brand-mark" src="/logo.svg" alt="" />
   <span class="brand-name">Project Name</span>
 </a>
 ```

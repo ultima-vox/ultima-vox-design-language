@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.3.0 CSS Tokens MVP  
+**Version:** 0.3.0 CSS Tokens MVP
 
 ## Context
 

@@ -4,7 +4,7 @@
 **Version:** 0.2.0 Ontology  
 **Last Updated:** 2026-07-09  
 **Depends on:** UVDL-010  
-**Related:** UVDL-012, UVDL-013  
+**Related:** UVDL-012, UVDL-013
 
 ## Purpose
 
@@ -123,6 +123,6 @@ Human → Intent(book repair) → Decision(contact or not) → Pattern(Conversio
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.2.0 | 2026-07-09 | Initial entity specification |
+| Version | Date       | Changes                      |
+| ------- | ---------- | ---------------------------- |
+| 0.2.0   | 2026-07-09 | Initial entity specification |

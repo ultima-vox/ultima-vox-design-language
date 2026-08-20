@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Version:** 0.4.0 Architecture  
-**Last Updated:** 2026-07-09  
+**Last Updated:** 2026-07-09
 
 ## Manifesto
 

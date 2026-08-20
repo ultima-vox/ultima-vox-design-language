@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.4.0 Architecture  
+**Version:** 0.4.0 Architecture
 
 ## Context
 
@@ -78,9 +78,7 @@ packages/css/
 A service card should be assembled as:
 
 ```html
-<article class="surface surface-card service-card">
-  ...
-</article>
+<article class="surface surface-card service-card">...</article>
 ```
 
 `surface surface-card` is UVDL Core.

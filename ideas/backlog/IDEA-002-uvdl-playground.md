@@ -3,7 +3,7 @@
 **Status:** Backlog  
 **Priority:** Medium  
 **Created:** 2026-07-09  
-**Related:** IDEA-001  
+**Related:** IDEA-001
 
 ## Problem
 

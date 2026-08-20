@@ -3,7 +3,7 @@
 **Status:** Backlog  
 **Priority:** High  
 **Created:** 2026-07-09  
-**Related:** MANIFESTO.md, packages/css/README.md  
+**Related:** MANIFESTO.md, packages/css/README.md
 
 ## Problem
 

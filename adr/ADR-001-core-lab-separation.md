@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.1.0 Foundation  
+**Version:** 0.1.0 Foundation
 
 ## Context
 
@@ -42,7 +42,9 @@ Lab → Experiment → Knowledge → Core
 ## Alternatives Considered
 
 ### Single documentation layer
+
 Rejected because it would mix hypotheses and standards.
 
 ### Core-only system
+
 Rejected because UVDL needs space for research and long-term innovation.

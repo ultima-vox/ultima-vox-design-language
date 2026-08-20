@@ -3,7 +3,7 @@
 **Status:** Draft  
 **Version:** 0.2.0 Ontology  
 **Last Updated:** 2026-07-09  
-**Depends on:** UVDL-010, UVDL-011, UVDL-012  
+**Depends on:** UVDL-010, UVDL-011, UVDL-012
 
 ## Purpose
 
@@ -91,6 +91,6 @@ Support: Service Selection Pattern + clear grouping + search/filter if needed
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.2.0 | 2026-07-09 | Initial decision model specification |
+| Version | Date       | Changes                              |
+| ------- | ---------- | ------------------------------------ |
+| 0.2.0   | 2026-07-09 | Initial decision model specification |

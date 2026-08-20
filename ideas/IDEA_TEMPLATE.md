@@ -3,7 +3,7 @@
 **Status:** Backlog  
 **Priority:** Low | Medium | High  
 **Created:** YYYY-MM-DD  
-**Related:**  
+**Related:**
 
 ## Problem
 

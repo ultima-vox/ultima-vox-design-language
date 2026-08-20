@@ -3,7 +3,7 @@
 **Status:** Backlog  
 **Priority:** Medium  
 **Created:** 2026-07-09  
-**Related:** ADR-006, ADR-008, packages/css/README.md  
+**Related:** ADR-006, ADR-008, packages/css/README.md
 
 ## Problem
 

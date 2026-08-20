@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Version:** 0.1.0 Foundation  
-**Last Updated:** 2026-07-09  
+**Last Updated:** 2026-07-09
 
 ## Purpose
 
@@ -52,7 +52,7 @@ Accepted / Rejected / Superseded
 
 **Status:** Draft  
 **Created:** YYYY-MM-DD  
-**Related:**  
+**Related:**
 
 ## Problem
 
