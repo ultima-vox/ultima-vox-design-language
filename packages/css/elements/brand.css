@@ -8,8 +8,6 @@
  * It should not contain project-specific assets in UVDL Core.
  */
 
-@import url('../foundation/tokens.css');
-
 .brand {
   display: inline-flex;
   align-items: center;

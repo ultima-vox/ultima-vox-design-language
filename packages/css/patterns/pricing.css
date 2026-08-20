@@ -8,8 +8,6 @@
  * It is a pattern composed from Surface, Status, Action, Icon and Typography.
  */
 
-@import url('../foundation/tokens.css');
-
 .pricing {
   background: var(--surface-page);
   color: var(--text-primary);

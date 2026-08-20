@@ -8,8 +8,6 @@
  * It is about user attention, not object state.
  */
 
-@import url('../foundation/tokens.css');
-
 .notice {
   display: flex;
   align-items: flex-start;

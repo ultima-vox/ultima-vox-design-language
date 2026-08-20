@@ -5,8 +5,6 @@
  * Status: Draft
  */
 
-@import url('../foundation/tokens.css');
-
 .catalog {
   background: var(--surface-page);
   color: var(--text-primary);

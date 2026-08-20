@@ -8,8 +8,6 @@
  * It is a pattern composed from Field, Action, Notice, Surface, Icon and Typography.
  */
 
-@import url('../foundation/tokens.css');
-
 .contact {
   background: var(--surface-page);
   color: var(--text-primary);
@@ -37,7 +35,7 @@
 
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--space-8);
   align-items: start;
 }

@@ -8,8 +8,6 @@
  * It is a pattern composed from Brand, Navigation, Surface and Typography.
  */
 
-@import url('../foundation/tokens.css');
-
 .footer {
   background: var(--surface-muted);
   color: var(--text-primary);

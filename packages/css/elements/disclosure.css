@@ -8,8 +8,6 @@
  * FAQ, accordion and expandable sections are patterns built with disclosure.
  */
 
-@import url('../foundation/tokens.css');
-
 .disclosure {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);

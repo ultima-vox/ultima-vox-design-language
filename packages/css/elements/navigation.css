@@ -8,8 +8,6 @@
  * Header, footer, tabs, breadcrumbs and pagination are patterns built with navigation.
  */
 
-@import url('../foundation/tokens.css');
-
 .navigation {
   display: block;
   min-width: 0;

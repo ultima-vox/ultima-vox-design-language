@@ -1,0 +1,45 @@
+/*
+ * Ultima Vox Design Language
+ * Package entry point
+ * Version: 0.4.0
+ * Status: Draft
+ *
+ * Single import for the whole language:
+ *
+ *   <link rel="stylesheet" href="/uvdl/index.css">
+ *
+ * Layer order is declared first, so consumer overrides behave predictably:
+ * anything the project writes outside a layer always wins over UVDL.
+ */
+
+@layer uvdl.foundation, uvdl.elements, uvdl.patterns;
+
+/* Foundation — materials of the language. */
+@import url("./foundation/fonts.css") layer(uvdl.foundation);
+@import url("./foundation/tokens.css") layer(uvdl.foundation);
+@import url("./foundation/base.css") layer(uvdl.foundation);
+@import url("./foundation/typography.css") layer(uvdl.foundation);
+@import url("./foundation/layout.css") layer(uvdl.foundation);
+
+/* Elements — universal interface building blocks. */
+@import url("./elements/action.css") layer(uvdl.elements);
+@import url("./elements/brand.css") layer(uvdl.elements);
+@import url("./elements/dialog.css") layer(uvdl.elements);
+@import url("./elements/disclosure.css") layer(uvdl.elements);
+@import url("./elements/field.css") layer(uvdl.elements);
+@import url("./elements/icon.css") layer(uvdl.elements);
+@import url("./elements/media.css") layer(uvdl.elements);
+@import url("./elements/navigation.css") layer(uvdl.elements);
+@import url("./elements/notice.css") layer(uvdl.elements);
+@import url("./elements/status.css") layer(uvdl.elements);
+@import url("./elements/surface.css") layer(uvdl.elements);
+
+/* Patterns — compositions assembled from elements. */
+@import url("./patterns/catalog.css") layer(uvdl.patterns);
+@import url("./patterns/contact.css") layer(uvdl.patterns);
+@import url("./patterns/faq.css") layer(uvdl.patterns);
+@import url("./patterns/footer.css") layer(uvdl.patterns);
+@import url("./patterns/form.css") layer(uvdl.patterns);
+@import url("./patterns/header.css") layer(uvdl.patterns);
+@import url("./patterns/hero.css") layer(uvdl.patterns);
+@import url("./patterns/pricing.css") layer(uvdl.patterns);

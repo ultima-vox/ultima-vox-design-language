@@ -8,8 +8,6 @@
  * It should be used only when interruption is justified.
  */
 
-@import url('../foundation/tokens.css');
-
 .dialog {
   width: min(calc(100% - var(--space-8)), 40rem);
   max-height: calc(100dvh - var(--space-8));

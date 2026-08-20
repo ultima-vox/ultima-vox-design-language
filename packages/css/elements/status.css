@@ -8,8 +8,6 @@
  * It is about object state, not user attention.
  */
 
-@import url('../foundation/tokens.css');
-
 .status {
   display: inline-flex;
   align-items: center;
@@ -27,8 +25,8 @@
 }
 
 .status-dot {
-  width: .5rem;
-  height: .5rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: var(--radius-pill);
   background: currentColor;
 }
