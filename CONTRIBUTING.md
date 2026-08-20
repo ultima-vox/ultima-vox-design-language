@@ -6,15 +6,16 @@ Read [GOVERNANCE.md](GOVERNANCE.md), [ADR_PROCESS.md](ADR_PROCESS.md) and [RFC_P
 
 ## Which Route Does My Change Need?
 
-| Change                                      | Route                                                                                    |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Typo, clarification, broken link            | Pull request                                                                             |
-| Bug in existing CSS, no API change          | Pull request                                                                             |
-| New pattern built from existing elements    | Pull request                                                                             |
-| New element                                 | ADR, satisfying every criterion in [ADR-008](adr/ADR-008-element-acceptance-criteria.md) |
-| Token model, naming, or architecture change | ADR                                                                                      |
-| Renaming or removing a public class         | ADR, plus a migration note                                                               |
-| Large or speculative direction              | RFC first, ADR after                                                                     |
+| Change                                      | Route                                                                                     |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Typo, clarification, broken link            | Pull request                                                                              |
+| Bug in existing CSS, no API change          | Pull request                                                                              |
+| New pattern built from existing elements    | Pull request                                                                              |
+| New element                                 | ADR, satisfying every criterion in [ADR-008](adr/ADR-008-element-acceptance-criteria.md)  |
+| New template                                | ADR, satisfying every criterion in [ADR-011](adr/ADR-011-template-acceptance-criteria.md) |
+| Token model, naming, or architecture change | ADR                                                                                       |
+| Renaming or removing a public class         | ADR, plus a migration note                                                                |
+| Large or speculative direction              | RFC first, ADR after                                                                      |
 
 An ADR records a decision already made and its reasoning. An RFC opens a question that is still open. When unsure, open an RFC.
 
@@ -37,7 +38,7 @@ To see changes, open `examples/index.html` in a browser.
 npm run lint:css       # stylelint, enforces the naming rules in ADR-004
 npm run lint:format    # prettier
 npm run lint:links     # relative Markdown links resolve
-npm run lint:tokens    # no reference token or literal colour outside palette.css and tokens.css
+npm run lint:architecture  # token tiers hold, and no template restyles a pattern
 npm run lint:contrast  # every colour pair meets WCAG 2.2 AA, in both themes
 npm run fix            # auto-fix what is fixable
 ```
@@ -54,6 +55,8 @@ These are enforced by review, and where possible by stylelint.
 - No brand prefix on tokens or classes ([ADR-004](adr/ADR-004-readable-token-naming.md)).
 - No business-domain names in Core. `surface-card` belongs to UVDL, `service-card` belongs to a project.
 - Elements own appearance and state. Patterns own layout, spacing and responsive behaviour, and must not restate element responsibilities.
+- Templates own page-level structure only. A selector such as `.listing .action` restyles a pattern from a template and fails `npm run lint:architecture` ([ADR-011](adr/ADR-011-template-acceptance-criteria.md)). The one exception is prose inside `article-body`.
+- A layout that moves a region at a breakpoint must not change DOM order. Reading order and tab order stay put.
 - Foundation depends on nothing. Elements may use foundation tokens. Patterns may use both.
 - Use logical properties (`padding-block`, `margin-inline`) so the language works right-to-left.
 - Colour comes from a semantic token. Reference tokens (`--gray-600`, `--brand-400`) and literal colours belong to `foundation/palette.css` and `foundation/tokens.css` only ([ADR-010](adr/ADR-010-theming-model.md)).

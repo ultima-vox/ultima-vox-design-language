@@ -93,7 +93,7 @@ Tokens are split into a reference tier and a semantic tier, and both colour sche
 
 Element vocabulary is deliberately small and closed. A new element must satisfy every criterion in [ADR-008](adr/ADR-008-element-acceptance-criteria.md) before it is added.
 
-Templates, the other half of v0.5, are not shipped yet.
+Five templates compose those patterns into pages, under acceptance criteria as strict as the ones that govern elements ([ADR-011](adr/ADR-011-template-acceptance-criteria.md)). A template that restyles a pattern fails CI.
 
 Full history is in [CHANGELOG.md](CHANGELOG.md). Release stages are in [VERSIONING.md](VERSIONING.md).
 

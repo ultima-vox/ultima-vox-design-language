@@ -57,7 +57,7 @@ Yes. `--brand-600` with a white label gives 5.19:1, which passes, but its hover 
 
 **2. Where do reference tokens live?**
 
-In `foundation/palette.css`, imported into the same `uvdl.foundation` layer. A separate file, not a sub-layer: the boundary is about authorship, not cascade weight, and `scripts/check-tokens.mjs` enforces it by path.
+In `foundation/palette.css`, imported into the same `uvdl.foundation` layer. A separate file, not a sub-layer: the boundary is about authorship, not cascade weight, and `scripts/check-architecture.mjs` enforces it by path.
 
 **3. Is a high-contrast theme in scope?**
 
@@ -83,7 +83,7 @@ Verifying every pair surfaced four failures, three of them pre-existing in the l
 All met at the time of acceptance.
 
 - Every semantic colour pair meets WCAG 2.2 AA in both themes. 42 pairs verified by `scripts/check-contrast.mjs`, run in CI.
-- No element or pattern file references a reference token or a literal colour. Enforced by `scripts/check-tokens.mjs`, run in CI.
+- No element or pattern file references a reference token or a literal colour. Enforced by `scripts/check-architecture.mjs`, run in CI.
 - Switching `data-theme` repaints without a flash of the wrong theme, provided the stored choice is applied before first paint. `examples/index.html` shows the inline script that does it.
 - A project can retheme UVDL by redeclaring semantic tokens only.
 

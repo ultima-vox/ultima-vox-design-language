@@ -61,6 +61,13 @@ packages/css/
     header.css
     hero.css
     pricing.css
+
+  templates/
+    page.css
+    landing.css
+    listing.css
+    detail.css
+    article.css
 ```
 
 ## Dependency Graph
@@ -120,6 +127,16 @@ Rules:
 - `patterns/header.css` — persistent orientation and primary navigation.
 - `patterns/hero.css` — main intent and first decision.
 - `patterns/pricing.css` — compare offers and choose a commitment level.
+
+## Template Files
+
+- `templates/page.css` — the shell: header, main, footer, skip link, print rules.
+- `templates/landing.css` — carry one intent from the first screen to a decision.
+- `templates/listing.css` — narrow a collection, then choose from it.
+- `templates/detail.css` — present one object in enough depth to commit to it.
+- `templates/article.css` — sustain reading to the end of an argument.
+
+A Template owns page-level structure only: the order of its patterns, the relationship between regions, and behaviour that exists only at page level. A Template that restyles a pattern is a defect, and `npm run lint:architecture` fails the build for it. See [ADR-011](../../adr/ADR-011-template-acceptance-criteria.md) and [UVDL-030](../../specs/UVDL-030-templates.md).
 
 ## Composition Matrix
 
@@ -197,7 +214,7 @@ tokens.css    semantic tokens    --text-primary            roles, themed
 elements, patterns, projects     semantic tokens only
 ```
 
-Elements, patterns and project CSS must never use a reference token or a literal colour. `npm run lint:tokens` enforces it.
+Elements, patterns and project CSS must never use a reference token or a literal colour. `npm run lint:architecture` enforces it.
 
 ### Contrast
 
@@ -206,6 +223,21 @@ Every colour pair the language puts on screen is verified against WCAG 2.2 AA in
 ### Forced Colors
 
 Under `forced-colors: active` the browser replaces colours with a system palette. UVDL steps aside and only removes shadows, which the browser does not override.
+
+## Page Rule
+
+A page wraps everything in the shell, so the footer of a short page still sits at the bottom and the skip link is the first thing a keyboard reaches:
+
+```html
+<div class="page page-has-sticky-header">
+  <a class="action action-neutral page-skip" href="#main">Skip to content</a>
+  <header class="header header-sticky page-header">...</header>
+  <main class="page-main landing" id="main">...</main>
+  <footer class="footer page-footer">...</footer>
+</div>
+```
+
+`page-has-sticky-header` keeps in-page links from landing underneath the header.
 
 ## Naming Rule
 

@@ -53,7 +53,7 @@ Rules:
 - Element, pattern and project CSS MUST use semantic tokens only.
 - Element, pattern and project CSS MUST NOT contain a literal colour.
 
-The last three rules are enforced by `scripts/check-tokens.mjs` and run in CI.
+The last three rules are enforced by `scripts/check-architecture.mjs` and run in CI.
 
 ## Naming
 

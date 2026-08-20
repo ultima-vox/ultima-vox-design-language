@@ -1,0 +1,83 @@
+/*
+ * Ultima Vox Design Language
+ * Detail Template
+ * Version: 0.5.0
+ * Status: Draft
+ *
+ * Detail presents one object in enough depth to commit to it.
+ * It is a template composed from Media, Surface, Status, Action, Disclosure
+ * and Notice.
+ *
+ * Detail owns the split between the object and the decision about it: the
+ * summary stays reachable while the supporting detail scrolls.
+ */
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.detail-media {
+  min-width: 0;
+}
+
+.detail-summary {
+  position: sticky;
+  inset-block-start: var(--space-6);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.detail-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  margin-block-start: var(--space-16);
+}
+
+.detail-section-title {
+  margin-block-end: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  /*
+   * A sticky summary on a narrow screen occupies most of the viewport and
+   * hides the content it is meant to support.
+   */
+
+  .detail-summary {
+    position: static;
+  }
+
+  .detail-sections {
+    margin-block-start: var(--space-12);
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-actions > * {
+    flex: 1 1 100%;
+  }
+}

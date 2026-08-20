@@ -1,6 +1,6 @@
-version: 0.2.0
+version: 0.5.0
 status: draft
-updated: 2026-07-09
+updated: 2026-08-20
 
 metadata:
   model: semantic-graph
@@ -58,6 +58,20 @@ entities:
     spec: UVDL-011
     description: Concrete code, markup, CMS template, or runtime expression.
 
+  - id: element
+    name: Element
+    type: primary
+    status: draft
+    spec: ADR-008
+    description: Single independent interface responsibility, such as Action, Field or Surface.
+
+  - id: template
+    name: Template
+    type: primary
+    status: draft
+    spec: ADR-011
+    description: Page-level composition of Patterns that answers one Intent end to end.
+
   - id: brand
     name: Brand
     type: secondary
@@ -93,6 +107,34 @@ relationships:
     target: component
     status: draft
     spec: UVDL-012
+
+  - id: pattern-composed-of-element
+    source: pattern
+    relation: composed_of
+    target: element
+    status: draft
+    spec: ADR-008
+
+  - id: template-composed-of-pattern
+    source: template
+    relation: composed_of
+    target: pattern
+    status: draft
+    spec: ADR-011
+
+  - id: template-answers-intent
+    source: template
+    relation: answers
+    target: intent
+    status: draft
+    spec: ADR-011
+
+  - id: element-styled-by-token
+    source: element
+    relation: styled_by
+    target: token
+    status: draft
+    spec: ADR-010
 
   - id: component-styled-by-token
     source: component
@@ -154,3 +196,18 @@ rules:
     status: draft
     spec: ADR-007
     description: Brand is a secondary entity, not an eighth primary ontology entity.
+
+  - id: element-must-be-irreducible
+    status: draft
+    spec: ADR-008
+    description: An Element must not be reproducible by combining or renaming existing Elements.
+
+  - id: template-owns-page-only
+    status: draft
+    spec: ADR-011
+    description: A Template owns page-level structure and must not restyle a Pattern or Element.
+
+  - id: token-tier-boundary
+    status: draft
+    spec: ADR-010
+    description: Elements, Patterns and Templates use semantic tokens only, never reference tokens.
