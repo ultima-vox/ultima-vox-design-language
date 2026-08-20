@@ -1,0 +1,56 @@
+{
+  "name": "@ultima-vox/design-language",
+  "version": "0.4.0",
+  "description": "Ultima Vox Design Language — an engineering language for designing digital products. Decisions before Components.",
+  "keywords": [
+    "design-language",
+    "design-system",
+    "css",
+    "design-tokens",
+    "accessibility",
+    "uvdl"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ultima-vox/ultima-vox-design-language#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ultima-vox/ultima-vox-design-language.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ultima-vox/ultima-vox-design-language/issues"
+  },
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./packages/css/index.css",
+    "./css": "./packages/css/index.css",
+    "./foundation/*": "./packages/css/foundation/*",
+    "./elements/*": "./packages/css/elements/*",
+    "./patterns/*": "./packages/css/patterns/*",
+    "./package.json": "./package.json"
+  },
+  "style": "packages/css/index.css",
+  "files": [
+    "packages/css",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "lint": "npm run lint:css && npm run lint:format && npm run lint:links",
+    "lint:css": "stylelint \"packages/css/**/*.css\"",
+    "lint:format": "prettier --check \"**/*.{css,json,md,yaml,yml,html}\"",
+    "lint:links": "node scripts/check-links.mjs",
+    "fix": "stylelint --fix \"packages/css/**/*.css\" && prettier --write \"**/*.{css,json,md,yaml,yml,html}\"",
+    "test": "npm run lint"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1",
+    "stylelint-order": "^6.0.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
