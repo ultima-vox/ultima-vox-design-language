@@ -36,13 +36,13 @@ Manual CSS token implementation and readable token naming.
 
 Responsibility-based CSS structure, 11 elements, 8 patterns, element acceptance criteria, cascade layers and a single package entry point.
 
-### v0.5 — Templates and Theming — current
+### v0.5 — Templates and Theming — shipped
 
-Theming shipped: two-tier token model, system and explicit dark colour scheme, forced-colors handling, and a WCAG 2.2 AA contrast baseline verified in CI.
+Two-tier token model, system and explicit dark colour scheme, forced-colors handling, and a WCAG 2.2 AA contrast baseline verified in CI.
 
-Page-level templates are outstanding.
+Five page-level templates with acceptance criteria, enforced in CI.
 
-### v0.6 — HostCMS
+### v0.6 — HostCMS — next
 
 HostCMS integration guidelines and reference implementation.
 

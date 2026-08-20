@@ -19,9 +19,11 @@ Decision
   ↓
 Interaction
   ↓
+Element
+  ↓
 Pattern
   ↓
-Component
+Template
   ↓
 Implementation
 ```
