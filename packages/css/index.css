@@ -12,7 +12,7 @@
  * anything the project writes outside a layer always wins over UVDL.
  */
 
-@layer uvdl.foundation, uvdl.elements, uvdl.patterns;
+@layer uvdl.foundation, uvdl.elements, uvdl.patterns, uvdl.templates;
 
 /* Foundation — materials of the language. */
 @import url("./foundation/fonts.css") layer(uvdl.foundation);
@@ -44,3 +44,10 @@
 @import url("./patterns/header.css") layer(uvdl.patterns);
 @import url("./patterns/hero.css") layer(uvdl.patterns);
 @import url("./patterns/pricing.css") layer(uvdl.patterns);
+
+/* Templates — page-level compositions of patterns. */
+@import url("./templates/page.css") layer(uvdl.templates);
+@import url("./templates/landing.css") layer(uvdl.templates);
+@import url("./templates/listing.css") layer(uvdl.templates);
+@import url("./templates/detail.css") layer(uvdl.templates);
+@import url("./templates/article.css") layer(uvdl.templates);

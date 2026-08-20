@@ -1,0 +1,66 @@
+/*
+ * Ultima Vox Design Language
+ * Landing Template
+ * Version: 0.5.0
+ * Status: Draft
+ *
+ * Landing carries a single intent from the first screen to a decision.
+ * It is a template composed from Hero, Catalog, Pricing, FAQ, Contact and
+ * Footer patterns.
+ *
+ * Landing owns the order and the rhythm of those patterns. Everything inside
+ * a pattern stays the pattern's business.
+ */
+
+.landing {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * Patterns bring their own vertical padding, so the template adds none
+ * between them. It only stops two identically coloured sections from
+ * running into each other as one undivided block.
+ */
+
+.landing > .page-section-muted + .page-section-muted {
+  border-block-start: 1px solid var(--border-default);
+}
+
+/*
+ * A landing page has one primary decision. A second full-width call to
+ * action near the end repeats it for anyone who scrolled past the first.
+ */
+
+.landing-closing {
+  padding-block: var(--space-20);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  text-align: center;
+}
+
+.landing-closing-inner {
+  display: flex;
+  max-width: 44rem;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  margin-inline: auto;
+}
+
+.landing-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .landing-closing {
+    padding-block: var(--space-16);
+  }
+
+  .landing-closing-actions > * {
+    flex: 1 1 100%;
+  }
+}

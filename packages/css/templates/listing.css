@@ -1,0 +1,73 @@
+/*
+ * Ultima Vox Design Language
+ * Listing Template
+ * Version: 0.5.0
+ * Status: Draft
+ *
+ * Listing helps a human narrow a collection and then choose from it.
+ * It is a template composed from Catalog, Field, Action and Navigation.
+ *
+ * Listing owns the relationship between filters and results: where the
+ * filters sit, when they stop being a column, and how results are announced.
+ */
+
+.listing {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.listing-filters {
+  position: sticky;
+  inset-block-start: var(--space-6);
+  min-width: 0;
+}
+
+.listing-results {
+  min-width: 0;
+}
+
+.listing-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.listing-count {
+  color: var(--text-muted);
+}
+
+.listing-pagination {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-10);
+}
+
+.listing-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.listing-wide .listing-filters {
+  position: static;
+}
+
+/*
+ * Below the breakpoint the filters stop being a column and become a block
+ * above the results. They stay before the results in the DOM, so the reading
+ * order and the tab order do not change with the layout.
+ */
+
+@media (max-width: 900px) {
+  .listing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .listing-filters {
+    position: static;
+  }
+}

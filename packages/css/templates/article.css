@@ -1,0 +1,112 @@
+/*
+ * Ultima Vox Design Language
+ * Article Template
+ * Version: 0.5.0
+ * Status: Draft
+ *
+ * Article is for reading: one continuous argument, long enough that the
+ * measure and the vertical rhythm decide whether it gets finished.
+ * It is a template composed from Typography, Media, Surface and Navigation.
+ *
+ * Article is the one template that sets its own text rhythm, because prose
+ * flows differently from an interface.
+ */
+
+.article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.article-body {
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.article-header {
+  margin-block-end: var(--space-8);
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  color: var(--text-muted);
+}
+
+/*
+ * Prose rhythm. Spacing between blocks belongs to the flow, not to each
+ * element, so an element used outside an article keeps its own margins.
+ */
+
+.article-body > * + * {
+  margin-block-start: var(--space-5);
+}
+
+.article-body > * + h2,
+.article-body > * + h3 {
+  margin-block-start: var(--space-10);
+}
+
+.article-body h2 + *,
+.article-body h3 + * {
+  margin-block-start: var(--space-4);
+}
+
+.article-body ul,
+.article-body ol {
+  padding-inline-start: var(--space-6);
+  list-style: revert;
+}
+
+.article-body li + li {
+  margin-block-start: var(--space-2);
+}
+
+.article-body a {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.article-body blockquote {
+  padding-inline-start: var(--space-5);
+  border-inline-start: 3px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.article-body figure {
+  margin-block: var(--space-8);
+}
+
+.article-aside {
+  position: sticky;
+  inset-block-start: var(--space-6);
+  min-width: 0;
+}
+
+.article-footer {
+  margin-block-start: var(--space-12);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--border-default);
+}
+
+.article-narrow {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+@media (max-width: 900px) {
+  .article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .article-aside {
+    position: static;
+    order: 2;
+  }
+}
