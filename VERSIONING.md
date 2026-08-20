@@ -1,7 +1,7 @@
 # Versioning
 
 **Status:** Draft  
-**Version:** 0.4.0 Architecture  
+**Version:** 0.5.0 Theming  
 **Last Updated:** 2026-08-20
 
 ## Purpose
@@ -32,13 +32,15 @@ Semantic design tokens: color, typography, spacing, radius, elevation, motion.
 
 Manual CSS token implementation and readable token naming.
 
-### v0.4 — Architecture — current
+### v0.4 — Architecture — shipped
 
 Responsibility-based CSS structure, 11 elements, 8 patterns, element acceptance criteria, cascade layers and a single package entry point.
 
-### v0.5 — Templates and Theming
+### v0.5 — Templates and Theming — current
 
-Page-level templates. Two-tier token model, dark colour scheme, and a recorded WCAG 2.2 AA contrast baseline.
+Theming shipped: two-tier token model, system and explicit dark colour scheme, forced-colors handling, and a WCAG 2.2 AA contrast baseline verified in CI.
+
+Page-level templates are outstanding.
 
 ### v0.6 — HostCMS
 

@@ -1,7 +1,7 @@
 {
   "name": "@ultima-vox/design-language",
-  "version": "0.4.0",
-  "description": "Ultima Vox Design Language — an engineering language for designing digital products. Decisions before Components.",
+  "version": "0.5.0",
+  "description": "Ultima Vox Design Language \u2014 an engineering language for designing digital products. Decisions before Components.",
   "keywords": [
     "design-language",
     "design-system",
@@ -37,10 +37,12 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "lint": "npm run lint:css && npm run lint:format && npm run lint:links",
+    "lint": "npm run lint:css && npm run lint:format && npm run lint:links && npm run lint:tokens && npm run lint:contrast",
     "lint:css": "stylelint \"packages/css/**/*.css\"",
     "lint:format": "prettier --check \"**/*.{css,json,md,yaml,yml,html}\"",
     "lint:links": "node scripts/check-links.mjs",
+    "lint:tokens": "node scripts/check-tokens.mjs",
+    "lint:contrast": "node scripts/check-contrast.mjs",
     "fix": "stylelint --fix \"packages/css/**/*.css\" && prettier --write \"**/*.{css,json,md,yaml,yml,html}\"",
     "test": "npm run lint"
   },

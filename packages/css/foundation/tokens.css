@@ -1,39 +1,60 @@
 /*
  * Ultima Vox Design Language
  * Tokens CSS
- * Version: 0.4.0
+ * Version: 0.5.0
  * Status: Draft
+ *
+ * Semantic tokens: what a value means, not what it is.
+ *
+ * Colour tokens resolve to reference tokens in palette.css. Each one carries
+ * both themes in a single declaration through light-dark(), so a light and a
+ * dark value can never drift apart in two separate blocks.
+ *
+ * Structural tokens — space, radius, motion, layout — are not themed, because
+ * a dark interface is not a differently spaced interface.
+ *
+ * Theme selection:
+ *   default                 follows the operating system
+ *   [data-theme="light"]    explicit light, wins over the system
+ *   [data-theme="dark"]     explicit dark, wins over the system
+ *
+ * Switching themes means switching color-scheme. Every light-dark() token
+ * follows, and so do native form controls, scrollbars and spellcheck underlines.
+ *
+ * See ADR-010. Contrast for every pair is verified by scripts/check-contrast.mjs.
  */
 
 :root {
+  color-scheme: light dark;
+
   /* Surfaces */
-  --surface-page: #ffffff;
-  --surface-muted: #f5f6f8;
-  --surface-elevated: #ffffff;
-  --surface-inverse: #111827;
+  --surface-page: light-dark(var(--gray-0), var(--gray-950));
+  --surface-muted: light-dark(var(--gray-50), var(--gray-900));
+  --surface-elevated: light-dark(var(--gray-0), var(--gray-800));
+  --surface-inverse: light-dark(var(--gray-900), var(--gray-50));
 
   /* Text */
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --text-inverse: #ffffff;
+  --text-primary: light-dark(var(--gray-900), var(--gray-50));
+  --text-secondary: light-dark(var(--gray-700), var(--gray-300));
+  --text-muted: light-dark(var(--gray-600), var(--gray-400));
+  --text-inverse: light-dark(var(--gray-0), var(--gray-900));
 
   /* Borders */
-  --border-default: #e5e7eb;
-  --border-strong: #cbd5e1;
+  --border-default: light-dark(var(--gray-200), var(--gray-800));
+  --border-strong: var(--gray-500);
 
   /* Actions */
-  --action-primary-bg: #d71920;
-  --action-primary-text: #ffffff;
-  --action-primary-hover: #b9151b;
-  --action-secondary-bg: #111827;
-  --action-secondary-text: #ffffff;
+  --action-primary-bg: light-dark(var(--brand-600), var(--brand-400));
+  --action-primary-text: light-dark(var(--gray-0), var(--gray-950));
+  --action-primary-hover: light-dark(var(--brand-700), var(--brand-300));
+  --action-secondary-bg: light-dark(var(--gray-900), var(--gray-50));
+  --action-secondary-text: light-dark(var(--gray-0), var(--gray-900));
 
   /* States */
-  --success: #15803d;
-  --warning: #b45309;
-  --danger: #dc2626;
-  --info: #2563eb;
+  --success: light-dark(var(--green-600), var(--green-400));
+  --warning: light-dark(var(--amber-700), var(--amber-300));
+  --danger: light-dark(var(--red-700), var(--red-400));
+  --info: light-dark(var(--blue-600), var(--blue-400));
 
   /* Typography scale */
   --font-size-xs: 0.75rem;
@@ -44,11 +65,9 @@
   --font-size-2xl: 1.5rem;
   --font-size-3xl: 2rem;
   --font-size-4xl: 2.5rem;
-
   --line-tight: 1.15;
   --line-heading: 1.2;
   --line-body: 1.6;
-
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -75,10 +94,10 @@
   --radius-xl: 1.5rem;
   --radius-pill: 999px;
 
-  /* Shadow */
-  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.08);
-  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.12);
-  --shadow-lg: 0 18px 48px rgba(17, 24, 39, 0.16);
+  /* Shadow — depth on a dark surface comes from contrast, not grey haze. */
+  --shadow-sm: 0 1px 2px light-dark(rgba(17, 24, 39, 0.08), rgba(0, 0, 0, 0.4));
+  --shadow-md: 0 8px 24px light-dark(rgba(17, 24, 39, 0.12), rgba(0, 0, 0, 0.5));
+  --shadow-lg: 0 18px 48px light-dark(rgba(17, 24, 39, 0.16), rgba(0, 0, 0, 0.6));
 
   /* Layout */
   --container-max: 1200px;
@@ -94,4 +113,32 @@
   --z-header: 100;
   --z-overlay: 200;
   --z-modal: 300;
+}
+
+/*
+ * An explicit choice overrides the operating system in both directions.
+ * light-dark() resolves against the computed color-scheme, so pinning the
+ * scheme is the whole switch.
+ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * Windows high contrast and other forced-colors modes replace every colour
+ * with a system palette. UVDL steps out of the way rather than fighting it:
+ * only what the browser does not override is corrected.
+ */
+
+@media (forced-colors: active) {
+  :root {
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
 }

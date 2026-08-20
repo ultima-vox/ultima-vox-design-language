@@ -34,10 +34,12 @@ To see changes, open `examples/index.html` in a browser.
 ## Checks
 
 ```bash
-npm run lint:css      # stylelint, enforces the naming rules in ADR-004
-npm run lint:format   # prettier
-npm run lint:links    # relative Markdown links resolve
-npm run fix           # auto-fix what is fixable
+npm run lint:css       # stylelint, enforces the naming rules in ADR-004
+npm run lint:format    # prettier
+npm run lint:links     # relative Markdown links resolve
+npm run lint:tokens    # no reference token or literal colour outside palette.css and tokens.css
+npm run lint:contrast  # every colour pair meets WCAG 2.2 AA, in both themes
+npm run fix            # auto-fix what is fixable
 ```
 
 CI runs all of these on every pull request.
@@ -54,13 +56,16 @@ These are enforced by review, and where possible by stylelint.
 - Elements own appearance and state. Patterns own layout, spacing and responsive behaviour, and must not restate element responsibilities.
 - Foundation depends on nothing. Elements may use foundation tokens. Patterns may use both.
 - Use logical properties (`padding-block`, `margin-inline`) so the language works right-to-left.
-- Colour comes from a token. No literal hex outside `foundation/tokens.css`.
+- Colour comes from a semantic token. Reference tokens (`--gray-600`, `--brand-400`) and literal colours belong to `foundation/palette.css` and `foundation/tokens.css` only ([ADR-010](adr/ADR-010-theming-model.md)).
+- A themed token carries both values in one `light-dark()` declaration. Never two blocks.
+- Structural tokens — spacing, radius, layout, motion — are not themed.
+- A new semantic colour token needs its contrast pair added to `scripts/check-contrast.mjs`. An unlisted pair is an unverified pair.
 
 ## Accessibility Baseline
 
 A change that regresses any of these is not merged.
 
-- Contrast meets WCAG 2.2 AA: 4.5:1 for body text, 3:1 for large text and UI boundaries.
+- Contrast meets WCAG 2.2 AA in **both** themes: 4.5:1 for body text, 3:1 for large text, UI boundaries and focus indicators. Verified by `npm run lint:contrast`.
 - Every interactive element has a visible `:focus-visible` indicator.
 - Interactive targets are at least 44 by 44 CSS pixels, or have equivalent spacing.
 - Motion respects `prefers-reduced-motion`.
@@ -72,7 +77,7 @@ A change that regresses any of these is not merged.
 - One decision per pull request.
 - Update [CHANGELOG.md](CHANGELOG.md) under `Unreleased`.
 - Link the ADR or RFC when the change has one.
-- Say which browsers and which colour scheme were checked.
+- Say which browsers and which colour scheme were checked. Both schemes, for any visual change.
 - Commit messages use [Conventional Commits](https://www.conventionalcommits.org/): `feat(css):`, `fix(css):`, `docs:`, `chore:`.
 
 ## Language

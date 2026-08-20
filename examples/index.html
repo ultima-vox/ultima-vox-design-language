@@ -9,6 +9,16 @@
       content="Every Ultima Vox Design Language element and pattern composed on a single page."
     />
     <link rel="stylesheet" href="../packages/css/index.css" />
+    <script>
+      /*
+       * Applied before first paint, so an explicit choice never flashes the
+       * other theme. Without a stored choice the page follows the system.
+       */
+      const storedTheme = localStorage.getItem("uvdl-theme");
+      if (storedTheme === "light" || storedTheme === "dark") {
+        document.documentElement.dataset.theme = storedTheme;
+      }
+    </script>
     <style>
       /*
        * Project CSS lives outside any cascade layer, so it always beats UVDL.
@@ -76,6 +86,9 @@
         </nav>
 
         <div class="header-actions">
+          <button class="action action-neutral action-sm" type="button" data-theme-cycle>
+            Theme: system
+          </button>
           <a class="action action-ghost action-sm" href="#elements">Elements</a>
           <a class="action action-main action-sm" href="#contact">Start a project</a>
         </div>
@@ -708,6 +721,33 @@
         trigger.addEventListener("click", () => {
           const target = document.getElementById(trigger.dataset.dialogOpen);
           if (target) target.showModal();
+        });
+      });
+
+      const themeCycle = ["system", "light", "dark"];
+
+      document.querySelectorAll("[data-theme-cycle]").forEach((button) => {
+        const label = () => {
+          const current = document.documentElement.dataset.theme || "system";
+          button.textContent = `Theme: ${current}`;
+          button.setAttribute("aria-label", `Colour theme: ${current}. Activate to change.`);
+        };
+
+        label();
+
+        button.addEventListener("click", () => {
+          const current = document.documentElement.dataset.theme || "system";
+          const next = themeCycle[(themeCycle.indexOf(current) + 1) % themeCycle.length];
+
+          if (next === "system") {
+            delete document.documentElement.dataset.theme;
+            localStorage.removeItem("uvdl-theme");
+          } else {
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem("uvdl-theme", next);
+          }
+
+          label();
         });
       });
 

@@ -1,7 +1,7 @@
 /*
  * Ultima Vox Design Language
  * Package entry point
- * Version: 0.4.0
+ * Version: 0.5.0
  * Status: Draft
  *
  * Single import for the whole language:
@@ -16,6 +16,7 @@
 
 /* Foundation — materials of the language. */
 @import url("./foundation/fonts.css") layer(uvdl.foundation);
+@import url("./foundation/palette.css") layer(uvdl.foundation);
 @import url("./foundation/tokens.css") layer(uvdl.foundation);
 @import url("./foundation/base.css") layer(uvdl.foundation);
 @import url("./foundation/typography.css") layer(uvdl.foundation);

@@ -1,0 +1,60 @@
+/*
+ * Ultima Vox Design Language
+ * Palette CSS
+ * Version: 0.5.0
+ * Status: Draft
+ *
+ * Reference tokens: raw values with no meaning attached.
+ *
+ * Nothing outside tokens.css may use these. Elements and patterns reference
+ * semantic tokens only, so a theme is a reassignment rather than a rewrite.
+ * See ADR-010.
+ */
+
+:root {
+  /* Neutrals */
+  --gray-0: #ffffff;
+  --gray-50: #f5f6f8;
+  --gray-100: #eceff3;
+  --gray-200: #e5e7eb;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #6b7280;
+  --gray-600: #55606f;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --gray-950: #0b1220;
+
+  /* Brand */
+  --brand-300: #ff8f93;
+  --brand-400: #f4626a;
+  --brand-500: #ea3d45;
+  --brand-600: #d71920;
+  --brand-700: #b9151b;
+  --brand-800: #8f1015;
+
+  /* Green — success */
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-600: #15803d;
+  --green-700: #166534;
+
+  /* Amber — warning */
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-600: #b45309;
+  --amber-700: #92400e;
+
+  /* Red — danger */
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+
+  /* Blue — info */
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+}

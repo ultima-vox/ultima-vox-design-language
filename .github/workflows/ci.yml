@@ -3,8 +3,8 @@ name: CI
 on:
   push:
     branches: [main]
+  # Every pull request, including one stacked on another branch.
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
@@ -33,6 +33,12 @@ jobs:
 
       - name: Prettier
         run: npm run lint:format
+
+      - name: Token boundary
+        run: npm run lint:tokens
+
+      - name: Contrast, every theme
+        run: npm run lint:contrast
 
   docs:
     name: Check documentation links

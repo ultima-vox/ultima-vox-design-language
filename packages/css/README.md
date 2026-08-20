@@ -1,7 +1,7 @@
 # UVDL CSS Package
 
 **Status:** Draft  
-**Version:** 0.4.0 Architecture
+**Version:** 0.5.0 Theming
 
 ## Purpose
 
@@ -33,6 +33,7 @@ packages/css/
 
   foundation/
     fonts.css
+    palette.css
     tokens.css
     base.css
     typography.css
@@ -89,7 +90,8 @@ Rules:
 ## Foundation Files
 
 - `foundation/fonts.css` — project font roles and presets.
-- `foundation/tokens.css` — readable CSS custom properties.
+- `foundation/palette.css` — reference tokens: raw values with no meaning attached.
+- `foundation/tokens.css` — semantic tokens: roles, themed for light and dark.
 - `foundation/base.css` — reset and base HTML element styles.
 - `foundation/typography.css` — text scale utility classes.
 - `foundation/layout.css` — container, section, stack, cluster and grid utilities.
@@ -159,6 +161,51 @@ Individual files do not import their dependencies. Loading one element means loa
 ```
 
 Files loaded this way are unlayered. Mixing partial links with `index.css` is unsupported, because the unlayered copy will beat the layered one.
+
+## Theming
+
+The package follows the operating system colour scheme with no configuration. An explicit choice overrides it in both directions:
+
+```html
+<html data-theme="dark"></html>
+```
+
+Each themed token carries both values in one declaration, so light and dark cannot drift apart:
+
+```css
+--surface-page: light-dark(var(--gray-0), var(--gray-950));
+```
+
+Switching themes works by pinning `color-scheme`, which `light-dark()` resolves against. That also puts native form controls, scrollbars and spellcheck underlines into the right scheme, which a colour-only theme leaves behind.
+
+Store an explicit choice and apply it before first paint, or the page flashes the other theme:
+
+```html
+<script>
+  const stored = localStorage.getItem("uvdl-theme");
+  if (stored === "light" || stored === "dark") {
+    document.documentElement.dataset.theme = stored;
+  }
+</script>
+```
+
+### Token Tiers
+
+```text
+palette.css   reference tokens   --gray-900, --brand-600   raw values
+tokens.css    semantic tokens    --text-primary            roles, themed
+elements, patterns, projects     semantic tokens only
+```
+
+Elements, patterns and project CSS must never use a reference token or a literal colour. `npm run lint:tokens` enforces it.
+
+### Contrast
+
+Every colour pair the language puts on screen is verified against WCAG 2.2 AA in both themes by `npm run lint:contrast`, which runs in CI. Adding a semantic colour token means adding its pair to `scripts/check-contrast.mjs`; an unlisted pair is an unverified pair.
+
+### Forced Colors
+
+Under `forced-colors: active` the browser replaces colours with a system palette. UVDL steps aside and only removes shadows, which the browser does not override.
 
 ## Naming Rule
 
