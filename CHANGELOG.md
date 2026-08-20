@@ -9,6 +9,33 @@ Versioning follows [VERSIONING.md](VERSIONING.md).
 
 ### Added
 
+- `packages/css/foundation/palette.css` — reference tokens, split out of `tokens.css` per ADR-010.
+- Dark colour scheme. Follows the operating system by default; `data-theme="light"` and `data-theme="dark"` on the root element override it in both directions.
+- `forced-colors: active` handling. UVDL stops drawing shadows and lets the system palette through.
+- `scripts/check-contrast.mjs` — verifies 42 colour pairs against WCAG 2.2 AA in both themes. Runs in CI.
+- `scripts/check-tokens.mjs` — fails the build when an element, pattern or project file uses a reference token or a literal colour. Runs in CI.
+- Theme switch in `examples/index.html`, including the inline script that prevents a flash of the wrong theme.
+- `npm run lint:tokens` and `npm run lint:contrast`.
+
+### Changed
+
+- ADR-010 accepted, with all four open questions resolved.
+- Semantic colour tokens now carry both themes in one `light-dark()` declaration instead of a flat light-only value.
+- `color-scheme` is declared, so native form controls, scrollbars and spellcheck underlines follow the theme.
+- UVDL-020 rewritten. It still mandated the `--uv-` prefix that ADR-004 removed in v0.3, and pointed at `packages/css/tokens.css`, a path that moved in v0.4.
+- Browser baseline raised to Chrome 123+, Edge 123+, Firefox 120+, Safari 17.5+ by adopting `light-dark()`.
+- Every CSS file header now reads 0.5.0.
+
+### Fixed
+
+Three contrast failures, found by verifying pairs for the first time:
+
+- `--border-strong` was 2.56:1 against the page, below the 3:1 required of a UI boundary. Now `--gray-500`.
+- `--danger` was 4.47:1 on a muted surface in light. Now `--red-700`.
+- The primary action fell to 4.00:1 on hover in dark. It now uses a lighter background with a near-black label, at 6.06:1.
+
+### Added
+
 - `LICENSE` — MIT.
 - `package.json` — package metadata, `exports` map, lint scripts.
 - `packages/css/index.css` — single entry point declaring cascade layer order.

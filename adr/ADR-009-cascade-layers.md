@@ -58,6 +58,8 @@ Cascade layers are supported in Chrome 99+, Edge 99+, Firefox 97+ and Safari 15.
 
 UVDL targets browsers with native `@layer`, `color-mix()` and `dvh` support. This is stated as a baseline in `README.md` rather than polyfilled.
 
+ADR-010 later raised the floor to Chrome 123, Edge 123, Firefox 120 and Safari 17.5 by adopting `light-dark()`. The baseline in `README.md` is the authoritative one.
+
 ## Alternatives Rejected
 
 **Keep per-file imports.** Costs performance, and leaves the ADR-004 collision risk unmitigated.

@@ -1,8 +1,8 @@
 # Ultima Vox Design Language
 
 **Status:** Draft  
-**Version:** 0.4.0  
-**Codename:** Architecture  
+**Version:** 0.5.0  
+**Codename:** Theming  
 **License:** MIT
 
 ## What is UVDL?
@@ -47,9 +47,27 @@ One stylesheet imports the whole language:
 
 Project CSS should be written outside any cascade layer. Unlayered rules always beat UVDL's layers, so a project overrides UVDL without specificity tricks. See [ADR-009](adr/ADR-009-cascade-layers.md).
 
+## Theming
+
+UVDL follows the operating system colour scheme out of the box. An explicit choice overrides it in both directions:
+
+```html
+<html data-theme="dark"></html>
+```
+
+Semantic tokens carry both values in one declaration, so the two themes cannot drift apart:
+
+```css
+--surface-page: light-dark(var(--gray-0), var(--gray-950));
+```
+
+Retheming a project means redeclaring semantic tokens. Elements and patterns never need to change, and never reference a raw colour. See [ADR-010](adr/ADR-010-theming-model.md) and [UVDL-020](specs/UVDL-020-css-token-model.md).
+
+Every colour pair the language puts on screen is checked against WCAG 2.2 AA in both themes on every pull request. Nothing merges below threshold.
+
 ## Browser Baseline
 
-UVDL uses native cascade layers, `color-mix()`, logical properties and `dvh` units. This means Chrome 111+, Edge 111+, Firefox 113+ and Safari 16.4+.
+UVDL uses native cascade layers, `light-dark()`, `color-mix()`, logical properties and `dvh` units. This means Chrome 123+, Edge 123+, Firefox 120+ and Safari 17.5+.
 
 There is no build step and no polyfill. See [ADR-003](adr/ADR-003-manual-css-before-builder.md).
 
@@ -67,11 +85,15 @@ There is no build step and no polyfill. See [ADR-003](adr/ADR-003-manual-css-bef
 
 ## Current Milestone
 
-### v0.4.0 — Architecture
+### v0.5.0 — Theming
 
-Foundation documents are stable. The CSS package implements Core as 5 foundation files, 11 elements and 8 patterns, organised by responsibility per [ADR-006](adr/ADR-006-css-layer-structure.md).
+The CSS package implements Core as 6 foundation files, 11 elements and 8 patterns, organised by responsibility per [ADR-006](adr/ADR-006-css-layer-structure.md) and loaded through one layered entry point per [ADR-009](adr/ADR-009-cascade-layers.md).
+
+Tokens are split into a reference tier and a semantic tier, and both colour schemes ship verified against WCAG 2.2 AA per [ADR-010](adr/ADR-010-theming-model.md).
 
 Element vocabulary is deliberately small and closed. A new element must satisfy every criterion in [ADR-008](adr/ADR-008-element-acceptance-criteria.md) before it is added.
+
+Templates, the other half of v0.5, are not shipped yet.
 
 Full history is in [CHANGELOG.md](CHANGELOG.md). Release stages are in [VERSIONING.md](VERSIONING.md).
 
