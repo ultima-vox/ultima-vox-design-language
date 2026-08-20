@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Created:** 2026-07-09  
-**Related:** ADR-003, UVDL-010, UVDL-014  
+**Related:** ADR-003, UVDL-010, UVDL-014
 
 ## Problem
 

@@ -4,7 +4,7 @@
 **Version:** 0.2.0 Ontology  
 **Last Updated:** 2026-07-09  
 **Depends on:** UVDL-010, UVDL-011, UVDL-012, UVDL-013  
-**Related:** `ontology/uvdl-ontology.yaml`  
+**Related:** `ontology/uvdl-ontology.yaml`
 
 ## Purpose
 
@@ -143,6 +143,6 @@ This enables future work such as:
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.2.0 | 2026-07-09 | Initial semantic graph specification |
+| Version | Date       | Changes                              |
+| ------- | ---------- | ------------------------------------ |
+| 0.2.0   | 2026-07-09 | Initial semantic graph specification |

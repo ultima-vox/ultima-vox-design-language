@@ -1,7 +1,7 @@
 # UVDL CSS Package
 
 **Status:** Draft  
-**Version:** 0.4.0 Architecture  
+**Version:** 0.4.0 Architecture
 
 ## Purpose
 
@@ -23,10 +23,14 @@ reference project usage
 
 No Builder, Compiler, Style Dictionary, schema validation, or generated CSS is used at this stage.
 
+`index.css` is written by hand, not generated.
+
 ## Structure
 
 ```text
 packages/css/
+  index.css
+
   foundation/
     fonts.css
     tokens.css
@@ -117,43 +121,44 @@ Rules:
 
 ## Composition Matrix
 
-| Pattern | Main Elements |
-|---|---|
-| Header | Brand · Navigation · Action · Surface |
-| Hero | Surface · Media · Action · Status · Typography |
-| Footer | Brand · Navigation · Surface · Typography |
-| FAQ | Disclosure · Surface · Typography |
+| Pattern | Main Elements                                         |
+| ------- | ----------------------------------------------------- |
+| Header  | Brand · Navigation · Action · Surface                 |
+| Hero    | Surface · Media · Action · Status · Typography        |
+| Footer  | Brand · Navigation · Surface · Typography             |
+| FAQ     | Disclosure · Surface · Typography                     |
 | Contact | Field · Action · Notice · Surface · Icon · Typography |
-| Pricing | Surface · Status · Action · Icon · Typography |
+| Pricing | Surface · Status · Action · Icon · Typography         |
 | Catalog | Surface · Media · Status · Action · Icon · Typography |
-| Form | Field · Action · Notice · Surface · Typography |
+| Form    | Field · Action · Notice · Surface · Typography        |
 
 ## Usage
 
+One import loads the whole language:
+
 ```html
-<link rel="stylesheet" href="/path/to/uvdl/foundation/base.css">
-<link rel="stylesheet" href="/path/to/uvdl/foundation/typography.css">
-<link rel="stylesheet" href="/path/to/uvdl/foundation/layout.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/action.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/brand.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/dialog.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/disclosure.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/field.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/icon.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/media.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/navigation.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/notice.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/status.css">
-<link rel="stylesheet" href="/path/to/uvdl/elements/surface.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/catalog.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/contact.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/faq.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/footer.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/form.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/header.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/hero.css">
-<link rel="stylesheet" href="/path/to/uvdl/patterns/pricing.css">
+<link rel="stylesheet" href="/path/to/uvdl/packages/css/index.css" />
 ```
+
+`index.css` declares the cascade layer order before importing anything:
+
+```css
+@layer uvdl.foundation, uvdl.elements, uvdl.patterns;
+```
+
+Project CSS written outside a layer beats every UVDL layer, so a project overrides UVDL by writing ordinary CSS. No `!important`, no specificity escalation. See [ADR-009](../../adr/ADR-009-cascade-layers.md).
+
+### Partial Use
+
+Individual files do not import their dependencies. Loading one element means loading its foundation first:
+
+```html
+<link rel="stylesheet" href="/path/to/uvdl/packages/css/foundation/tokens.css" />
+<link rel="stylesheet" href="/path/to/uvdl/packages/css/foundation/base.css" />
+<link rel="stylesheet" href="/path/to/uvdl/packages/css/elements/action.css" />
+```
+
+Files loaded this way are unlayered. Mixing partial links with `index.css` is unsupported, because the unlayered copy will beat the layered one.
 
 ## Naming Rule
 
@@ -176,13 +181,13 @@ Core CSS must avoid business-domain names.
 Good:
 
 ```html
-<article class="surface surface-card">
+<article class="surface surface-card"></article>
 ```
 
 Project-specific:
 
 ```html
-<article class="surface surface-card service-card">
+<article class="surface surface-card service-card"></article>
 ```
 
 `surface surface-card` belongs to UVDL.
@@ -224,7 +229,7 @@ Good:
 
 ```html
 <a class="brand" href="/" aria-label="Homepage">
-  <img class="brand-mark" src="/logo.svg" alt="">
+  <img class="brand-mark" src="/logo.svg" alt="" />
   <span class="brand-text">
     <span class="brand-name">Project Name</span>
     <span class="brand-tagline">Project tagline</span>
@@ -297,7 +302,7 @@ Media displays visual content such as images, video, illustrations, maps, or emb
 ```html
 <figure>
   <div class="media media-wide">
-    <img src="/image.jpg" alt="Description">
+    <img src="/image.jpg" alt="Description" />
   </div>
   <figcaption class="media-caption">Image caption</figcaption>
 </figure>
@@ -315,9 +320,7 @@ FAQ and accordion patterns may use `disclosure`.
     Question
     <span class="disclosure-indicator" aria-hidden="true">⌄</span>
   </summary>
-  <div class="disclosure-content">
-    Answer text.
-  </div>
+  <div class="disclosure-content">Answer text.</div>
 </details>
 ```
 
@@ -337,9 +340,7 @@ Use it only when interruption is justified.
       </div>
       <button class="dialog-close" type="button" aria-label="Close">×</button>
     </header>
-    <div class="dialog-body">
-      Dialog content.
-    </div>
+    <div class="dialog-body">Dialog content.</div>
     <footer class="dialog-footer">
       <button class="action action-neutral" type="button">Cancel</button>
       <button class="action action-main" type="button">Confirm</button>

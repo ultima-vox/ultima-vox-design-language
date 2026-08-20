@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Version:** 0.1.0 Foundation  
-**Last Updated:** 2026-07-09  
+**Last Updated:** 2026-07-09
 
 ## Purpose
 
@@ -40,27 +40,31 @@ Core
 
 ## Confidence Levels
 
-| Level | Meaning |
-|---|---|
-| L0 | Idea only |
-| L1 | Theoretical rationale exists |
-| L2 | Prototype exists |
-| L3 | Validated on one project |
-| L4 | Validated on multiple projects |
-| L5 | UVDL Core standard |
+| Level | Meaning                        |
+| ----- | ------------------------------ |
+| L0    | Idea only                      |
+| L1    | Theoretical rationale exists   |
+| L2    | Prototype exists               |
+| L3    | Validated on one project       |
+| L4    | Validated on multiple projects |
+| L5    | UVDL Core standard             |
 
 ## Project Areas
 
 ### Core
+
 Stable specification and reusable decisions.
 
 ### Lab
+
 Research ideas, hypotheses, and experimental models.
 
 ### Experiments
+
 Validation work on real projects.
 
 ### Knowledge
+
 Validated knowledge, proofs, and reusable evidence.
 
 ## Acceptance Rule

@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Version:** 0.1.0 Foundation  
-**Last Updated:** 2026-07-09  
+**Last Updated:** 2026-07-09
 
 ## Purpose
 
@@ -41,21 +41,27 @@ Core
 ## Knowledge Types
 
 ### Observation
+
 A noticed problem, pattern, or opportunity.
 
 ### Hypothesis
+
 A proposed explanation or solution.
 
 ### Experiment
+
 A practical test on a real or simulated project.
 
 ### Metric
+
 A measurable signal used to evaluate the result.
 
 ### Knowledge
+
 A validated conclusion that can be reused.
 
 ### Core Standard
+
 A stable UVDL rule, pattern, token, or component contract.
 
 ## Validation Metrics

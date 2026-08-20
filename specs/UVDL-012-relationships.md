@@ -4,7 +4,7 @@
 **Version:** 0.2.0 Ontology  
 **Last Updated:** 2026-07-09  
 **Depends on:** UVDL-010, UVDL-011  
-**Related:** UVDL-013  
+**Related:** UVDL-013
 
 ## Purpose
 
@@ -26,15 +26,15 @@ A relationship is a directional semantic link between two entities.
 
 UVDL v0.2 defines the following primary relationships.
 
-| Source | Relationship | Target | Meaning |
-|---|---|---|---|
-| Human | has | Intent | A human has a goal |
-| Intent | leads_to | Decision | An intent creates or requires a decision |
-| Decision | supported_by | Pattern | A pattern helps resolve a decision |
-| Pattern | realized_by | Component | A component implements a pattern |
-| Component | styled_by | Token | A component uses tokens for presentation |
-| Component | implemented_as | Implementation | A component becomes platform-specific code |
-| Token | expressed_in | Implementation | A token becomes CSS, JSON, Figma variable, etc. |
+| Source    | Relationship   | Target         | Meaning                                         |
+| --------- | -------------- | -------------- | ----------------------------------------------- |
+| Human     | has            | Intent         | A human has a goal                              |
+| Intent    | leads_to       | Decision       | An intent creates or requires a decision        |
+| Decision  | supported_by   | Pattern        | A pattern helps resolve a decision              |
+| Pattern   | realized_by    | Component      | A component implements a pattern                |
+| Component | styled_by      | Token          | A component uses tokens for presentation        |
+| Component | implemented_as | Implementation | A component becomes platform-specific code      |
+| Token     | expressed_in   | Implementation | A token becomes CSS, JSON, Figma variable, etc. |
 
 ## Relationship Rules
 
@@ -82,6 +82,6 @@ Review Surface implemented_as HTML article
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.2.0 | 2026-07-09 | Initial relationship specification |
+| Version | Date       | Changes                            |
+| ------- | ---------- | ---------------------------------- |
+| 0.2.0   | 2026-07-09 | Initial relationship specification |

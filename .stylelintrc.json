@@ -1,0 +1,69 @@
+{
+  "extends": "stylelint-config-standard",
+  "plugins": ["stylelint-order"],
+  "rules": {
+    "custom-property-pattern": [
+      "^(?!uv-)[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Token names use kebab-case and must not use the uv- prefix (ADR-004)"
+      }
+    ],
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Class names use kebab-case (ADR-004)"
+      }
+    ],
+    "declaration-no-important": true,
+    "color-named": "never",
+    "color-hex-length": "long",
+    "length-zero-no-unit": true,
+    "shorthand-property-no-redundant-values": true,
+    "no-descending-specificity": null,
+    "alpha-value-notation": "number",
+    "color-function-notation": "legacy",
+    "media-feature-range-notation": "prefix",
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreProperties": [
+          "font-family",
+          "font",
+          "--font-system",
+          "--font-mono",
+          "--font-base",
+          "--font-heading",
+          "--font-accent"
+        ],
+        "ignoreKeywords": [
+          "currentColor",
+          "optimizeLegibility",
+          "optimizeSpeed",
+          "geometricPrecision"
+        ]
+      }
+    ],
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": ["text-size-adjust", "font-smoothing", "osx-font-smoothing"]
+      }
+    ],
+    "custom-property-empty-line-before": null
+  },
+  "overrides": [
+    {
+      "files": ["packages/css/foundation/base.css"],
+      "rules": {
+        "declaration-no-important": null
+      }
+    },
+    {
+      "files": ["packages/css/index.css"],
+      "rules": {
+        "no-invalid-position-at-import-rule": null
+      }
+    }
+  ],
+  "ignoreFiles": ["node_modules/**", "dist/**"]
+}

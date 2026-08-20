@@ -4,7 +4,7 @@
 **Version:** 0.2.0 Ontology  
 **Last Updated:** 2026-07-09  
 **Depends on:** UVDL Foundation  
-**Related:** UVDL-011, UVDL-012, UVDL-013  
+**Related:** UVDL-011, UVDL-012, UVDL-013
 
 ## Purpose
 
@@ -47,24 +47,31 @@ They are metadata layers that explain why a design entity exists, how it was val
 ## Entity Roles
 
 ### Human
+
 The person using or affected by the product.
 
 ### Intent
+
 What the human wants to accomplish.
 
 ### Decision
+
 A point where the human chooses what to do next.
 
 ### Pattern
+
 A repeatable solution that supports a decision or intent.
 
 ### Component
+
 A reusable implementation unit that realizes a pattern.
 
 ### Token
+
 A semantic value used to style or configure components.
 
 ### Implementation
+
 The concrete code, markup, CMS template, or runtime expression.
 
 ## Rationale
@@ -93,6 +100,6 @@ Implementation: HTML button + CSS custom properties
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.2.0 | 2026-07-09 | Initial ontology draft |
+| Version | Date       | Changes                |
+| ------- | ---------- | ---------------------- |
+| 0.2.0   | 2026-07-09 | Initial ontology draft |

@@ -8,8 +8,6 @@
  * It is a pattern composed from Brand, Navigation, Action and Surface.
  */
 
-@import url('../foundation/tokens.css');
-
 .header {
   position: relative;
   z-index: var(--z-header);

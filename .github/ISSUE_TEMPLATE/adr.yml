@@ -1,0 +1,41 @@
+name: ADR proposal
+description: Propose a decision about terminology, architecture, tokens, or an element contract.
+labels: ["adr"]
+body:
+  - type: markdown
+    attributes:
+      value: Read ADR_PROCESS.md first. An ADR records a decision and its reasoning, not a wish.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What situation forces a decision. Facts, not opinions.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Proposed decision
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered, and why they were rejected
+    validations:
+      required: true
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Consequences, positive and negative
+    validations:
+      required: true
+  - type: checkboxes
+    id: element
+    attributes:
+      label: If this proposes a new Element, it must satisfy ADR-008
+      options:
+        - label: Independent responsibility
+        - label: Meaningful outside any single pattern
+        - label: Appears in at least three patterns
+        - label: Cannot be composed from existing elements

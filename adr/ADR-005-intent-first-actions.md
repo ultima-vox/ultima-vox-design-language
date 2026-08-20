@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.3.0 CSS MVP  
+**Version:** 0.3.0 CSS MVP
 
 ## Context
 
@@ -62,13 +62,9 @@ They belong to project content, markup, analytics, data attributes, or project-s
 ## Example
 
 ```html
-<a class="action action-main" href="/booking/">
-  Book service
-</a>
+<a class="action action-main" href="/booking/"> Book service </a>
 
-<button class="action action-support" type="button">
-  Ask a question
-</button>
+<button class="action action-support" type="button">Ask a question</button>
 ```
 
 ## Rule

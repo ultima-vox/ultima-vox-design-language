@@ -1,0 +1,28 @@
+name: RFC proposal
+description: Open a question that is not yet decided.
+labels: ["rfc"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The open question
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for UVDL
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options on the table
+    validations:
+      required: true
+  - type: textarea
+    id: unknowns
+    attributes:
+      label: What is still unknown
+    validations:
+      required: true

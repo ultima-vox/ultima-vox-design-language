@@ -5,7 +5,7 @@
 **Last Updated:** YYYY-MM-DD  
 **Depends on:**  
 **Supersedes:**  
-**Related:**  
+**Related:**
 
 ## Purpose
 
@@ -43,6 +43,6 @@ Link related specifications, RFCs, ADRs, and research.
 
 ## Revision History
 
-| Version | Date | Changes |
-|---|---|---|
-| 0.1.0 | YYYY-MM-DD | Initial draft |
+| Version | Date       | Changes       |
+| ------- | ---------- | ------------- |
+| 0.1.0   | YYYY-MM-DD | Initial draft |

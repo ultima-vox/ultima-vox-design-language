@@ -8,8 +8,6 @@
  * Cards, panels, review blocks, service tiles and product previews are all surfaces.
  */
 
-@import url('../foundation/tokens.css');
-
 .surface {
   position: relative;
   display: block;

@@ -2,7 +2,7 @@
 
 **Status:** Draft  
 **Version:** 0.1.0 Foundation  
-**Last Updated:** 2026-07-09  
+**Last Updated:** 2026-07-09
 
 ## Purpose
 
@@ -45,7 +45,7 @@ Deprecated / Superseded
 
 **Status:** Proposed / Accepted / Deprecated / Superseded  
 **Date:** YYYY-MM-DD  
-**Related RFC:**  
+**Related RFC:**
 
 ## Context
 

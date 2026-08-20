@@ -1,0 +1,40 @@
+name: Bug
+description: Something in UVDL CSS or documentation behaves incorrectly.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal markup that reproduces it
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and version
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - foundation
+        - element
+        - pattern
+        - documentation
+    validations:
+      required: true

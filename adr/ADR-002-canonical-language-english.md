@@ -2,7 +2,7 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-09  
-**Version:** 0.2.0 Ontology  
+**Version:** 0.2.0 Ontology
 
 ## Context
 
@@ -33,7 +33,9 @@ Translations MAY exist, but English is the source of truth for Core specificatio
 ## Alternatives Considered
 
 ### Russian as canonical language
+
 Rejected because it limits future interoperability and reuse.
 
 ### Dual canonical languages
+
 Rejected because it creates ambiguity and maintenance overhead.

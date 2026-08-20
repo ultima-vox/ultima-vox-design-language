@@ -5,8 +5,6 @@
  * Status: Draft
  */
 
-@import url('../foundation/tokens.css');
-
 .action {
   display: inline-flex;
   align-items: center;
@@ -42,7 +40,7 @@
 
 .action:disabled,
 .action[aria-disabled="true"] {
-  opacity: .6;
+  opacity: 0.6;
   cursor: not-allowed;
   pointer-events: none;
 }

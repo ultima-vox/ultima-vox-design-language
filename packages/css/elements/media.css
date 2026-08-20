@@ -7,8 +7,6 @@
  * Media displays visual content such as images, video, illustrations or embeds.
  */
 
-@import url('../foundation/tokens.css');
-
 .media {
   position: relative;
   display: block;

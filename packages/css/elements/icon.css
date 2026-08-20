@@ -8,8 +8,6 @@
  * Icons should support meaning, not replace text by default.
  */
 
-@import url('../foundation/tokens.css');
-
 .icon {
   display: inline-flex;
   flex: 0 0 auto;

@@ -1,8 +1,8 @@
 # Architecture
 
 **Status:** Draft  
-**Version:** 0.1.0 Foundation  
-**Last Updated:** 2026-07-09  
+**Version:** 0.4.0 Architecture  
+**Last Updated:** 2026-08-20
 
 ## Purpose
 
@@ -28,35 +28,47 @@ Implementation
 
 ## Repository Layers
 
-### Core
+Layers marked _planned_ are part of the model but have no directory yet. They appear when there is real content for them, not before.
+
+### Core — present
+
 Stable UVDL specification.
 
 Contains accepted terminology, rules, tokens, component contracts, patterns, and templates.
 
-### Lab
+Lives in `adr/`, `rfc/`, `specs/`, `ontology/` and `packages/css/`.
+
+### Lab — planned
+
 Research space for unvalidated concepts.
 
 Contains ideas such as Design DNA, Design Physics, Intent Engine, and Compiler.
 
-### Experiments
+Currently held in `ideas/` as a backlog, per [ADR-001](adr/ADR-001-core-lab-separation.md).
+
+### Experiments — planned
+
 Validation layer.
 
 Contains project-specific experiments and results.
 
-### Knowledge
+### Knowledge — planned
+
 Validated design knowledge.
 
 Contains conclusions that have evidence but may not yet be formal Core standards.
 
-### Packages
+### Packages — present
+
 Implementation layer.
 
-Future packages may include tokens, CSS, CLI, HostCMS integration, and reference components.
+`packages/css` is the only package today. Future packages may include tokens, CLI, HostCMS integration, and reference components.
 
-### Examples
+### Examples — present
+
 Reference implementations.
 
-`mechaniki.ru` is the first planned example.
+`examples/index.html` composes every element and pattern. `mechaniki.ru` is the first planned external example.
 
 ## Promotion Path
 

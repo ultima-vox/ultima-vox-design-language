@@ -1,8 +1,8 @@
 # Versioning
 
 **Status:** Draft  
-**Version:** 0.1.0 Foundation  
-**Last Updated:** 2026-07-09  
+**Version:** 0.4.0 Architecture  
+**Last Updated:** 2026-08-20
 
 ## Purpose
 
@@ -18,45 +18,60 @@ MAJOR.MINOR.PATCH
 
 ## Release Stages
 
-### v0.1 — Foundation
+Shipped stages are marked. See [CHANGELOG.md](CHANGELOG.md) for what each one contained.
+
+### v0.1 — Foundation — shipped
+
 Project purpose, governance, knowledge model, terminology, and architecture.
 
-### v0.2 — Tokens
+### v0.2 — Tokens — shipped
+
 Semantic design tokens: color, typography, spacing, radius, elevation, motion.
 
-### v0.3 — Components
-Reference component model and first implementation primitives.
+### v0.3 — CSS Tokens MVP — shipped
 
-### v0.4 — Patterns
-Reusable design and UX patterns.
+Manual CSS token implementation and readable token naming.
 
-### v0.5 — Templates
-Page-level and experience-level templates.
+### v0.4 — Architecture — current
+
+Responsibility-based CSS structure, 11 elements, 8 patterns, element acceptance criteria, cascade layers and a single package entry point.
+
+### v0.5 — Templates and Theming
+
+Page-level templates. Two-tier token model, dark colour scheme, and a recorded WCAG 2.2 AA contrast baseline.
 
 ### v0.6 — HostCMS
+
 HostCMS integration guidelines and reference implementation.
 
 ### v0.7 — CLI
+
 Initial validation tooling.
 
 ### v0.8 — Knowledge
+
 Structured knowledge base and validation records.
 
 ### v0.9 — Beta
+
 Stabilization before production release.
 
 ### v1.0 — Production
+
 Stable UVDL release suitable for production projects.
 
 ## Change Types
 
 ### Major
+
 Breaking changes to terminology, architecture, token model, or component contracts.
 
 ### Minor
+
 New stable features, tokens, patterns, templates, or validated knowledge.
 
 ### Patch
+
 Clarifications, typo fixes, documentation improvements, non-breaking corrections.
 
 ## Stability Rule

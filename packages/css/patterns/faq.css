@@ -8,8 +8,6 @@
  * It is a pattern composed from Disclosure, Surface and Typography.
  */
 
-@import url('../foundation/tokens.css');
-
 .faq {
   background: var(--surface-page);
   color: var(--text-primary);
@@ -45,7 +43,7 @@
 }
 
 .faq-layout-split {
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: start;
 }
 

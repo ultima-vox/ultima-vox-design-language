@@ -8,8 +8,6 @@
  * It is a pattern composed from Field, Action, Notice, Surface and Typography.
  */
 
-@import url('../foundation/tokens.css');
-
 .form {
   display: grid;
   gap: var(--space-6);
