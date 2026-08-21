@@ -62,7 +62,7 @@
             </span>
           </a>
 
-          <nav class="navigation header-navigation" aria-label="Primary">
+          <nav class="navigation header-navigation" id="primary-navigation" aria-label="Primary">
             <ul class="navigation-list" role="list">
               <li class="navigation-item">
                 <a class="navigation-link" href="#main" aria-current="page">Overview</a>
@@ -81,11 +81,24 @@
           </nav>
 
           <div class="header-actions">
+            <button
+              class="action action-neutral action-sm header-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="primary-navigation"
+              data-menu-toggle
+            >
+              Menu
+            </button>
             <button class="action action-neutral action-sm" type="button" data-theme-cycle>
               Theme: system
             </button>
-            <a class="action action-ghost action-sm" href="#elements">Elements</a>
-            <a class="action action-main action-sm" href="#contact">Start a project</a>
+            <a class="action action-ghost action-sm header-action-optional" href="#elements"
+              >Elements</a
+            >
+            <a class="action action-main action-sm header-action-optional" href="#contact"
+              >Start a project</a
+            >
           </div>
         </div>
       </header>
@@ -97,7 +110,7 @@
             <div class="hero-content">
               <span class="status status-success">
                 <span class="status-dot" aria-hidden="true"></span>
-                Version 0.4.0
+                Version 0.5.0
               </span>
               <h1 class="text-display text-balance">Decisions before Components</h1>
               <p class="text-subtitle hero-copy text-pretty">
@@ -729,7 +742,7 @@
           </div>
 
           <div class="footer-meta">
-            <p class="text-small">Ultima Vox Design Language, v0.4.0, MIT</p>
+            <p class="text-small">Ultima Vox Design Language, v0.5.0, MIT</p>
           </div>
         </div>
       </footer>

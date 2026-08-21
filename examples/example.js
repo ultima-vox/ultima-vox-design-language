@@ -32,6 +32,17 @@ document.querySelectorAll("[data-theme-cycle]").forEach((button) => {
   });
 });
 
+/*
+ * The header pattern styles the open menu from aria-expanded. A project
+ * supplies the five lines that flip it; UVDL ships no JavaScript.
+ */
+document.querySelectorAll("[data-menu-toggle]").forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+  });
+});
+
 document.querySelectorAll("[data-dialog-open]").forEach((trigger) => {
   trigger.addEventListener("click", () => {
     const target = document.getElementById(trigger.dataset.dialogOpen);

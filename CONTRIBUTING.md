@@ -35,6 +35,7 @@ To see changes, open `examples/index.html` in a browser.
 ## Checks
 
 ```bash
+npm run verify         # render both example pages in Chromium: axe, overflow, mobile menu
 npm run lint:css       # stylelint, enforces the naming rules in ADR-004
 npm run lint:format    # prettier
 npm run lint:links     # relative Markdown links resolve
@@ -44,6 +45,8 @@ npm run fix            # auto-fix what is fixable
 ```
 
 CI runs all of these on every pull request.
+
+`npm run verify` needs a browser: `npx playwright install chromium` once. `npm run lint` stays browser-free, so a documentation change does not need one. Any visual change must pass `npm run verify` ([ADR-012](adr/ADR-012-rendered-verification.md)).
 
 ## CSS Rules
 
@@ -72,6 +75,8 @@ A change that regresses any of these is not merged.
 - Every interactive element has a visible `:focus-visible` indicator.
 - Interactive targets are at least 44 by 44 CSS pixels, or have equivalent spacing.
 - Motion respects `prefers-reduced-motion`.
+- Nothing pushes the page sideways. A horizontal scrollbar at 390px is a defect.
+- Anything the header hides on a narrow screen is reachable another way. A toggle that reveals nothing is worse than no toggle.
 - State is never carried by colour alone.
 - Markup examples in documentation carry the correct roles, labels and `aria-*` attributes. Documentation teaches by example, so wrong examples propagate.
 
