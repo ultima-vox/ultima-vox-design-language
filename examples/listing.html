@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UVDL Listing Template</title>
+    <meta
+      name="description"
+      content="The Listing template of the Ultima Vox Design Language: filters beside results, then a choice."
+    />
+    <link rel="stylesheet" href="../packages/css/index.css" />
+    <script>
+      /*
+       * Applied before first paint, so an explicit choice never flashes the
+       * other theme. Without a stored choice the page follows the system.
+       */
+      const storedTheme = localStorage.getItem("uvdl-theme");
+      if (storedTheme === "light" || storedTheme === "dark") {
+        document.documentElement.dataset.theme = storedTheme;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="page page-has-sticky-header">
+      <a class="action action-neutral page-skip" href="#main">Skip to content</a>
+
+      <header class="header header-sticky header-elevated page-header">
+        <div class="container header-inner">
+          <a class="brand header-brand" href="index.html" aria-label="Ultima Vox homepage">
+            <span class="brand-mark icon icon-md" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Ultima Vox</span>
+              <span class="brand-tagline">Design Language</span>
+            </span>
+          </a>
+
+          <nav class="navigation header-navigation" id="primary-navigation" aria-label="Primary">
+            <ul class="navigation-list" role="list">
+              <li class="navigation-item">
+                <a class="navigation-link" href="index.html">Overview</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="#main" aria-current="page">Listing</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="detail.html">Detail</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="article.html">Article</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              class="action action-neutral action-sm header-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="primary-navigation"
+              data-menu-toggle
+            >
+              Menu
+            </button>
+            <button class="action action-neutral action-sm" type="button" data-theme-cycle>
+              Theme: system
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-main" id="main">
+        <div class="container page-section stack stack-lg">
+          <header class="stack-sm">
+            <nav aria-label="Breadcrumb">
+              <ul class="navigation-list cluster" role="list">
+                <li class="navigation-item">
+                  <a class="navigation-link" href="index.html">Overview</a>
+                </li>
+                <li class="navigation-item">
+                  <span class="text-small" aria-current="page">Elements</span>
+                </li>
+              </ul>
+            </nav>
+            <h1 class="text-headline">Elements</h1>
+            <p class="text-subtitle">
+              Eleven universal interface responsibilities. Narrow the set, then open one.
+            </p>
+          </header>
+
+          <!-- Template: Listing — filters beside results -->
+          <div class="listing">
+            <aside class="listing-filters" aria-labelledby="filters-title">
+              <form class="surface surface-card form form-compact" action="#" method="get">
+                <div class="form-header">
+                  <h2 class="text-title" id="filters-title">Filter</h2>
+                </div>
+
+                <div class="form-section">
+                  <div class="field">
+                    <label class="field-label" for="search">Search</label>
+                    <input
+                      class="field-control"
+                      id="search"
+                      name="q"
+                      type="search"
+                      placeholder="Element name"
+                    />
+                  </div>
+
+                  <fieldset class="field">
+                    <legend class="field-label">Status</legend>
+                    <label class="choice" for="status-stable">
+                      <input
+                        class="choice-control"
+                        id="status-stable"
+                        name="status"
+                        type="checkbox"
+                        checked
+                      />
+                      <span class="choice-label">Stable</span>
+                    </label>
+                    <label class="choice" for="status-draft">
+                      <input
+                        class="choice-control"
+                        id="status-draft"
+                        name="status"
+                        type="checkbox"
+                      />
+                      <span class="choice-label">Draft</span>
+                    </label>
+                  </fieldset>
+
+                  <div class="field">
+                    <label class="field-label" for="appears-in">Appears in at least</label>
+                    <select class="field-control" id="appears-in" name="appears">
+                      <option>One pattern</option>
+                      <option selected>Three patterns</option>
+                      <option>Five patterns</option>
+                    </select>
+                    <p class="field-hint">The rule of three, from ADR-008.</p>
+                  </div>
+                </div>
+
+                <div class="form-actions form-actions-between">
+                  <button class="action action-ghost action-sm" type="reset">Reset</button>
+                  <button class="action action-main action-sm" type="submit">Apply</button>
+                </div>
+              </form>
+            </aside>
+
+            <section class="listing-results" aria-label="Results">
+              <div class="listing-header">
+                <p class="listing-count text-small" role="status">3 of 11 elements</p>
+
+                <div class="field">
+                  <label class="field-label" for="sort">Sort by</label>
+                  <select class="field-control" id="sort" name="sort">
+                    <option>Name</option>
+                    <option>Patterns using it</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="catalog-grid">
+                <article class="surface surface-card catalog-card">
+                  <div class="catalog-card-media">
+                    <div
+                      class="media media-landscape media-placeholder"
+                      role="img"
+                      aria-label="Action element preview"
+                    ></div>
+                    <span class="status status-success catalog-card-status">
+                      <span class="status-dot" aria-hidden="true"></span>Stable
+                    </span>
+                  </div>
+                  <div class="catalog-card-body">
+                    <div class="catalog-card-content">
+                      <h2 class="text-title">Action</h2>
+                      <p class="text-body-muted">Initiates an interaction.</p>
+                    </div>
+                    <p class="catalog-card-meta text-small">Used in 8 patterns</p>
+                    <div class="catalog-card-actions">
+                      <a class="action action-main action-sm" href="detail.html">Open</a>
+                      <a class="action action-ghost action-sm" href="detail.html">Compare</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="surface surface-card catalog-card">
+                  <div class="catalog-card-media">
+                    <div
+                      class="media media-landscape media-placeholder"
+                      role="img"
+                      aria-label="Surface element preview"
+                    ></div>
+                    <span class="status status-success catalog-card-status">
+                      <span class="status-dot" aria-hidden="true"></span>Stable
+                    </span>
+                  </div>
+                  <div class="catalog-card-body">
+                    <div class="catalog-card-content">
+                      <h2 class="text-title">Surface</h2>
+                      <p class="text-body-muted">Groups related information.</p>
+                    </div>
+                    <p class="catalog-card-meta text-small">Used in 7 patterns</p>
+                    <div class="catalog-card-actions">
+                      <a class="action action-main action-sm" href="detail.html">Open</a>
+                      <a class="action action-ghost action-sm" href="detail.html">Compare</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="surface surface-card catalog-card">
+                  <div class="catalog-card-media">
+                    <div
+                      class="media media-landscape media-placeholder"
+                      role="img"
+                      aria-label="Dialog element preview"
+                    ></div>
+                    <span class="status status-warning catalog-card-status">
+                      <span class="status-dot" aria-hidden="true"></span>Draft
+                    </span>
+                  </div>
+                  <div class="catalog-card-body">
+                    <div class="catalog-card-content">
+                      <h2 class="text-title">Dialog</h2>
+                      <p class="text-body-muted">Moves the human into a focused context.</p>
+                    </div>
+                    <p class="catalog-card-meta text-small">Used in 3 patterns</p>
+                    <div class="catalog-card-actions">
+                      <a class="action action-main action-sm" href="detail.html">Open</a>
+                      <a class="action action-ghost action-sm" href="detail.html">Compare</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <nav class="listing-pagination" aria-label="Pagination">
+                <ul class="navigation-list cluster" role="list">
+                  <li class="navigation-item">
+                    <a class="action action-neutral action-sm" href="#main" aria-current="page"
+                      >1</a
+                    >
+                  </li>
+                  <li class="navigation-item">
+                    <a class="action action-ghost action-sm" href="#main">2</a>
+                  </li>
+                  <li class="navigation-item">
+                    <a class="action action-ghost action-sm" href="#main">3</a>
+                  </li>
+                  <li class="navigation-item">
+                    <a class="action action-neutral action-sm" href="#main">Next</a>
+                  </li>
+                </ul>
+              </nav>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer page-footer">
+        <div class="container footer-inner">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a class="brand" href="index.html" aria-label="Ultima Vox homepage">
+                <span class="brand-mark icon icon-md" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                </span>
+                <span class="brand-text">
+                  <span class="brand-name">Ultima Vox</span>
+                  <span class="brand-tagline">Decisions before Components</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-meta">
+            <p class="text-small">Ultima Vox Design Language, v0.5.0, MIT</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="example.js" defer></script>
+  </body>
+</html>

@@ -62,6 +62,8 @@ A page-level decision legitimately outranks a pattern default. Project CSS stays
 
 `page` answers no intent by itself and is therefore not a Template under ADR-011 criterion 1. It is accepted as the shell every Template needs.
 
+Every Template MUST appear in an example page. A template that no example renders is verified by nothing, since the render check in ADR-012 only sees what `examples/` puts on screen. This is enforced by `scripts/check-architecture.mjs`.
+
 ## Accessibility Requirements
 
 A Template MUST NOT change reading order to achieve a layout. Where a region moves at a breakpoint, it moves without leaving the DOM order it had. `listing-filters` stays before `listing-results` in both layouts.
@@ -94,7 +96,7 @@ Fixing the boundary in a specification, and then enforcing it in CI, is what kee
 - `adr/ADR-009-cascade-layers.md`
 - `adr/ADR-011-template-acceptance-criteria.md`
 - `packages/css/templates/`
-- `examples/index.html`, `examples/article.html`
+- `examples/index.html`, `examples/listing.html`, `examples/detail.html`, `examples/article.html`
 
 ## Revision History
 

@@ -19,7 +19,12 @@ import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
-const PAGES = ["examples/index.html", "examples/article.html"];
+const PAGES = [
+  "examples/index.html",
+  "examples/listing.html",
+  "examples/detail.html",
+  "examples/article.html"
+];
 
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 844 },

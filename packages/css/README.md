@@ -136,6 +136,8 @@ Rules:
 - `templates/detail.css` — present one object in enough depth to commit to it.
 - `templates/article.css` — sustain reading to the end of an argument.
 
+Each one is rendered by an example page: `examples/index.html` for landing, then `listing.html`, `detail.html` and `article.html`. A template with no example is verified by nothing, and `npm run lint:architecture` says so.
+
 A Template owns page-level structure only: the order of its patterns, the relationship between regions, and behaviour that exists only at page level. A Template that restyles a pattern is a defect, and `npm run lint:architecture` fails the build for it. See [ADR-011](../../adr/ADR-011-template-acceptance-criteria.md) and [UVDL-030](../../specs/UVDL-030-templates.md).
 
 ## Composition Matrix

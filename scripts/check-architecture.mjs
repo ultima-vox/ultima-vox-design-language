@@ -12,6 +12,10 @@
  *   A Pattern owns how a region looks. A Template owns what a page is for.
  *   A template that restyles a pattern or an element has taken something
  *   that was not its to take.
+ *
+ * ADR-012, verification coverage:
+ *   A template with no example page is verified by nothing. The render check
+ *   only sees what examples/ puts on screen.
  */
 
 import { readdirSync, readFileSync } from "node:fs";
@@ -86,6 +90,22 @@ for (const file of files) {
         problems.push(`${file}  template restyles .${name}, which belongs to a pattern or element`);
       }
     }
+  }
+}
+
+/*
+ * Every template must appear in an example page, or the render check in
+ * ADR-012 has nothing to render it in.
+ */
+const examples = readdirSync("examples")
+  .filter((name) => name.endsWith(".html"))
+  .map((name) => readFileSync(join("examples", name), "utf8"))
+  .join("\n");
+
+for (const file of cssFiles(TEMPLATES)) {
+  const name = file.split("/").pop().replace(".css", "");
+  if (!new RegExp(`class="[^"]*\\b${name}\\b`).test(examples)) {
+    problems.push(`${file}  template "${name}" appears in no example page, so nothing renders it`);
   }
 }
 
