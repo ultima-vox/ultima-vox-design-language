@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UVDL Detail Template</title>
+    <meta
+      name="description"
+      content="The Detail template of the Ultima Vox Design Language: one object, in enough depth to commit to it."
+    />
+    <link rel="stylesheet" href="../packages/css/index.css" />
+    <script>
+      /*
+       * Applied before first paint, so an explicit choice never flashes the
+       * other theme. Without a stored choice the page follows the system.
+       */
+      const storedTheme = localStorage.getItem("uvdl-theme");
+      if (storedTheme === "light" || storedTheme === "dark") {
+        document.documentElement.dataset.theme = storedTheme;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div class="page page-has-sticky-header">
+      <a class="action action-neutral page-skip" href="#main">Skip to content</a>
+
+      <header class="header header-sticky header-elevated page-header">
+        <div class="container header-inner">
+          <a class="brand header-brand" href="index.html" aria-label="Ultima Vox homepage">
+            <span class="brand-mark icon icon-md" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Ultima Vox</span>
+              <span class="brand-tagline">Design Language</span>
+            </span>
+          </a>
+
+          <nav class="navigation header-navigation" id="primary-navigation" aria-label="Primary">
+            <ul class="navigation-list" role="list">
+              <li class="navigation-item">
+                <a class="navigation-link" href="index.html">Overview</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="listing.html">Listing</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="#main" aria-current="page">Detail</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="article.html">Article</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              class="action action-neutral action-sm header-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="primary-navigation"
+              data-menu-toggle
+            >
+              Menu
+            </button>
+            <button class="action action-neutral action-sm" type="button" data-theme-cycle>
+              Theme: system
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-main" id="main">
+        <div class="container page-section">
+          <nav aria-label="Breadcrumb">
+            <ul class="navigation-list cluster" role="list">
+              <li class="navigation-item">
+                <a class="navigation-link" href="index.html">Overview</a>
+              </li>
+              <li class="navigation-item">
+                <a class="navigation-link" href="listing.html">Elements</a>
+              </li>
+              <li class="navigation-item">
+                <span class="text-small" aria-current="page">Action</span>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Template: Detail — the object, and the decision about it -->
+          <div class="detail">
+            <div class="detail-media">
+              <div
+                class="media media-landscape media-rounded media-placeholder"
+                role="img"
+                aria-label="Action element preview"
+              ></div>
+
+              <div class="grid grid-3 stack-lg">
+                <div
+                  class="media media-square media-rounded media-placeholder"
+                  role="img"
+                  aria-label="Primary action variant"
+                ></div>
+                <div
+                  class="media media-square media-rounded media-placeholder"
+                  role="img"
+                  aria-label="Neutral action variant"
+                ></div>
+                <div
+                  class="media media-square media-rounded media-placeholder"
+                  role="img"
+                  aria-label="Ghost action variant"
+                ></div>
+              </div>
+            </div>
+
+            <div class="detail-summary">
+              <div class="stack-sm">
+                <h1 class="text-headline text-balance">Action</h1>
+                <p class="text-subtitle text-pretty">
+                  Initiates an interaction. The intent chooses the variant, never the other way
+                  round.
+                </p>
+              </div>
+
+              <div class="detail-meta">
+                <span class="status status-success">
+                  <span class="status-dot" aria-hidden="true"></span>Stable
+                </span>
+                <span class="status status-neutral">
+                  <span class="status-dot" aria-hidden="true"></span>Since v0.3.0
+                </span>
+                <span class="text-small">Used in 8 patterns</span>
+              </div>
+
+              <div class="notice notice-info">
+                <div class="notice-content">
+                  <strong class="notice-title">Not a button</strong>
+                  <p class="notice-text">
+                    A button is one HTML implementation of Action. The element names the
+                    responsibility, not the tag.
+                  </p>
+                </div>
+              </div>
+
+              <div class="detail-actions">
+                <a class="action action-main" href="../packages/css/elements/action.css">
+                  Read the CSS
+                </a>
+                <a
+                  class="action action-neutral"
+                  href="../adr/ADR-008-element-acceptance-criteria.md"
+                >
+                  Why it exists
+                </a>
+              </div>
+
+              <p class="text-small">
+                Composed with Icon and Status. Never composed with another Action.
+              </p>
+            </div>
+          </div>
+
+          <div class="detail-sections">
+            <section aria-labelledby="variants-title">
+              <h2 class="text-title detail-section-title" id="variants-title">Variants</h2>
+              <div class="cluster">
+                <button class="action action-main" type="button">Main</button>
+                <button class="action action-support" type="button">Support</button>
+                <button class="action action-neutral" type="button">Neutral</button>
+                <button class="action action-ghost" type="button">Ghost</button>
+                <button class="action action-danger" type="button">Danger</button>
+                <button class="action action-neutral" type="button" disabled>Disabled</button>
+              </div>
+            </section>
+
+            <section aria-labelledby="contract-title">
+              <h2 class="text-title detail-section-title" id="contract-title">Contract</h2>
+              <div class="faq-list">
+                <details class="disclosure">
+                  <summary class="disclosure-summary">
+                    Which HTML element should carry it?
+                    <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
+                  </summary>
+                  <div class="disclosure-content">
+                    <code>button</code> when it acts on the page, <code>a</code> when it navigates.
+                    Getting this wrong breaks keyboard behaviour that UVDL cannot restore in CSS.
+                  </div>
+                </details>
+
+                <details class="disclosure">
+                  <summary class="disclosure-summary">
+                    How many main actions per view?
+                    <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
+                  </summary>
+                  <div class="disclosure-content">
+                    One. A second <code>action-main</code> in the same view means the decision has
+                    not been made yet, and the interface is asking the human to make it instead.
+                  </div>
+                </details>
+
+                <details class="disclosure">
+                  <summary class="disclosure-summary">
+                    What about a disabled action?
+                    <span class="disclosure-indicator" aria-hidden="true">&#8964;</span>
+                  </summary>
+                  <div class="disclosure-content">
+                    Prefer explaining why over disabling. When it must be disabled, use the
+                    <code>disabled</code> attribute on a button, or
+                    <code>aria-disabled="true"</code> on a link that stays focusable.
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <section aria-labelledby="related-title">
+              <h2 class="text-title detail-section-title" id="related-title">Related</h2>
+              <div class="grid grid-3">
+                <a class="surface surface-card surface-interactive stack-sm" href="#main">
+                  <h3 class="text-title">Field</h3>
+                  <p class="text-body-muted">Receives information from the human.</p>
+                </a>
+                <a class="surface surface-card surface-interactive stack-sm" href="#main">
+                  <h3 class="text-title">Navigation</h3>
+                  <p class="text-body-muted">Enables movement between areas.</p>
+                </a>
+                <a class="surface surface-card surface-interactive stack-sm" href="#main">
+                  <h3 class="text-title">Status</h3>
+                  <p class="text-body-muted">Describes the state of an object.</p>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer footer-inverse page-footer">
+        <div class="container footer-inner">
+          <div class="footer-main">
+            <div class="footer-brand">
+              <a class="brand brand-inverse" href="index.html" aria-label="Ultima Vox homepage">
+                <span class="brand-mark icon icon-md" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10" />
+                  </svg>
+                </span>
+                <span class="brand-text">
+                  <span class="brand-name">Ultima Vox</span>
+                  <span class="brand-tagline">Decisions before Components</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="footer-navigation">
+              <div class="footer-group">
+                <h2 class="footer-title text-label">Templates</h2>
+                <nav class="navigation navigation-inverse" aria-label="Templates">
+                  <ul class="navigation-list" role="list">
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="listing.html">Listing</a>
+                    </li>
+                    <li class="navigation-item">
+                      <a class="navigation-link" href="article.html">Article</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-meta">
+            <p class="text-small">Ultima Vox Design Language, v0.5.0, MIT</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="example.js" defer></script>
+  </body>
+</html>
