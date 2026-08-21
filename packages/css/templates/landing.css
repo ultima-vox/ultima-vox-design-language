@@ -37,6 +37,17 @@
   background: var(--surface-inverse);
   color: var(--text-inverse);
   text-align: center;
+  --text-primary: var(--text-inverse);
+  --text-secondary: var(--text-inverse-secondary);
+  --text-muted: var(--text-inverse-muted);
+  --border-default: var(--border-inverse);
+
+  /*
+   * Inside an inverted scope the page itself is inverted, so anything that
+   * paints itself with the page colour — a neutral action, a card — follows.
+   */
+  --surface-page: var(--surface-inverse);
+  --surface-elevated: var(--surface-inverse);
 }
 
 .landing-closing-inner {

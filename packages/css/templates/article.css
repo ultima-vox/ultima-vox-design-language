@@ -14,7 +14,8 @@
 
 .article {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  grid-template-columns: minmax(0, 68ch) minmax(0, 16rem);
+  justify-content: space-between;
   gap: var(--space-12);
   align-items: start;
 }

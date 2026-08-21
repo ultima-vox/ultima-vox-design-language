@@ -35,26 +35,34 @@
   --brand-800: #8f1015;
 
   /* Green — success */
+  --green-50: #ecfdf5;
   --green-300: #86efac;
   --green-400: #4ade80;
   --green-600: #15803d;
   --green-700: #166534;
+  --green-900: #052e20;
 
   /* Amber — warning */
+  --amber-50: #fffbeb;
   --amber-300: #fcd34d;
   --amber-400: #fbbf24;
   --amber-600: #b45309;
   --amber-700: #92400e;
+  --amber-900: #4a2308;
 
   /* Red — danger */
+  --red-50: #fef2f2;
   --red-300: #fca5a5;
   --red-400: #f87171;
   --red-600: #dc2626;
   --red-700: #b91c1c;
+  --red-900: #641414;
 
   /* Blue — info */
+  --blue-50: #eff6ff;
   --blue-300: #93c5fd;
   --blue-400: #60a5fa;
   --blue-600: #2563eb;
   --blue-700: #1d4ed8;
+  --blue-900: #172d64;
 }

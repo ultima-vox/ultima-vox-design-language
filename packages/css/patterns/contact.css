@@ -84,8 +84,16 @@
   }
 }
 
+/*
+ * Stack by direction, not by basis. When contact-actions is composed with
+ * form-actions the container is already a column at this width, and a 100%
+ * basis there means height, which wraps the second action into a new column
+ * and pushes the page sideways.
+ */
+
 @media (max-width: 640px) {
-  .contact-actions > * {
-    flex: 1 1 100%;
+  .contact-actions {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

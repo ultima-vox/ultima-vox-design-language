@@ -38,10 +38,13 @@
   --text-secondary: light-dark(var(--gray-700), var(--gray-300));
   --text-muted: light-dark(var(--gray-600), var(--gray-400));
   --text-inverse: light-dark(var(--gray-0), var(--gray-900));
+  --text-inverse-secondary: light-dark(var(--gray-300), var(--gray-700));
+  --text-inverse-muted: light-dark(var(--gray-400), var(--gray-600));
 
   /* Borders */
   --border-default: light-dark(var(--gray-200), var(--gray-800));
   --border-strong: var(--gray-500);
+  --border-inverse: var(--gray-500);
 
   /* Actions */
   --action-primary-bg: light-dark(var(--brand-600), var(--brand-400));
@@ -50,11 +53,25 @@
   --action-secondary-bg: light-dark(var(--gray-900), var(--gray-50));
   --action-secondary-text: light-dark(var(--gray-0), var(--gray-900));
 
-  /* States */
+  /* States — the colour of the state itself, used for text and marks */
   --success: light-dark(var(--green-600), var(--green-400));
   --warning: light-dark(var(--amber-700), var(--amber-300));
   --danger: light-dark(var(--red-700), var(--red-400));
   --info: light-dark(var(--blue-600), var(--blue-400));
+
+  /*
+   * State surfaces, and the text that sits on them. A state colour that
+   * passes on the page does not automatically pass on a tint of itself,
+   * so the pair is declared rather than mixed at the point of use.
+   */
+  --success-surface: light-dark(var(--green-50), var(--green-900));
+  --success-text: light-dark(var(--green-700), var(--green-300));
+  --warning-surface: light-dark(var(--amber-50), var(--amber-900));
+  --warning-text: light-dark(var(--amber-700), var(--amber-300));
+  --danger-surface: light-dark(var(--red-50), var(--red-900));
+  --danger-text: light-dark(var(--red-700), var(--red-300));
+  --info-surface: light-dark(var(--blue-50), var(--blue-900));
+  --info-text: light-dark(var(--blue-700), var(--blue-300));
 
   /* Typography scale */
   --font-size-xs: 0.75rem;

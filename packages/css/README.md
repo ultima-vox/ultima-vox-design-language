@@ -338,6 +338,30 @@ Good:
 </nav>
 ```
 
+## Header Rule
+
+Below 900px the header hides its navigation and shows `header-toggle`. UVDL styles the open state from `aria-expanded`, and the project supplies the five lines that flip it:
+
+```html
+<button
+  class="action action-neutral action-sm header-toggle"
+  type="button"
+  aria-expanded="false"
+  aria-controls="primary-navigation"
+>
+  Menu
+</button>
+```
+
+```js
+toggle.addEventListener("click", () => {
+  const open = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!open));
+});
+```
+
+The actions region is never hidden, because on a narrow screen it holds the toggle. An action a project is willing to lose on a phone is marked `header-action-optional`.
+
 ## Notice and Status Rule
 
 Notice and Status are not the same concept.

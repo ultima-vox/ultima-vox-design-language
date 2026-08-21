@@ -95,7 +95,7 @@
 }
 
 .navigation-inverse .navigation-link {
-  color: color-mix(in srgb, var(--text-inverse) 78%, transparent);
+  color: var(--text-inverse-secondary);
 }
 
 .navigation-inverse .navigation-link:hover,

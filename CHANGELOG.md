@@ -9,6 +9,13 @@ Versioning follows [VERSIONING.md](VERSIONING.md).
 
 ### Added
 
+- `scripts/verify-pages.mjs` — renders both example pages in Chromium at two viewports in both themes, and checks accessibility with axe-core, horizontal overflow, and that the mobile menu actually opens. `npm run verify`. CI runs it and keeps the screenshots.
+- ADR-012 — the decision to put a browser in the toolchain, and what it is not allowed to become.
+- State surface tokens: `--success-surface` and `--success-text`, and the same for warning, danger and info.
+- Inverse text tiers: `--text-inverse-secondary`, `--text-inverse-muted`, `--border-inverse`.
+- `header-action-optional`, for an action a project is willing to lose on a phone.
+- Open-menu styling for the header, driven by `aria-expanded`.
+
 - `packages/css/templates/` — five files: `page`, `landing`, `listing`, `detail`, `article`. Loaded into a new `uvdl.templates` cascade layer, the strongest UVDL layer.
 - `page-skip`, the skip link, and `page-has-sticky-header`, which keeps in-page links from landing underneath a sticky header. Both were rebuilt per project before.
 - Print rules at page level.
@@ -41,6 +48,14 @@ Versioning follows [VERSIONING.md](VERSIONING.md).
 - Every CSS file header now reads 0.5.0.
 
 ### Fixed
+
+Five defects found by rendering the pages, none of which any static check could see:
+
+- Status chips failed contrast. A state colour that passes on the page does not pass on a tint of itself, so the tint and its text are now a declared, verified pair.
+- Typography utilities kept their normal colour inside an inverted footer: dark text on a dark surface in one theme, light on light in the other. Inverted scopes now re-map the text and surface tokens they contain.
+- The header hid its navigation below 900px behind a toggle that was wired to nothing, then hid the toggle itself below 640px. A phone had no navigation at all.
+- A 744px horizontal overflow in a 390px viewport. `form-actions` becomes a column at that width while `contact-actions` set `flex: 1 1 100%` on the same children, where a 100% basis means height, so the second action wrapped into a new column.
+- The article template left dead space between the measure and its aside.
 
 Three contrast failures, found by verifying pairs for the first time:
 
