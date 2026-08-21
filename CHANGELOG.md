@@ -9,6 +9,10 @@ Versioning follows [VERSIONING.md](VERSIONING.md).
 
 ### Added
 
+- `examples/listing.html` and `examples/detail.html`. Every template is now rendered by an example, and the render check covers 16 renders across four pages.
+- `scripts/check-architecture.mjs` now fails when a template appears in no example page. A template nothing renders is verified by nothing.
+- `fieldset` and `legend` reset in `foundation/base.css`. A grouped set of choices was carrying a browser border no design asked for.
+
 - `scripts/verify-pages.mjs` — renders both example pages in Chromium at two viewports in both themes, and checks accessibility with axe-core, horizontal overflow, and that the mobile menu actually opens. `npm run verify`. CI runs it and keeps the screenshots.
 - ADR-012 — the decision to put a browser in the toolchain, and what it is not allowed to become.
 - State surface tokens: `--success-surface` and `--success-text`, and the same for warning, danger and info.
@@ -48,6 +52,8 @@ Versioning follows [VERSIONING.md](VERSIONING.md).
 - Every CSS file header now reads 0.5.0.
 
 ### Fixed
+
+- `media-placeholder` was invisible against a dark page. It now carries a dashed boundary.
 
 Five defects found by rendering the pages, none of which any static check could see:
 
