@@ -37,7 +37,15 @@ const PAIRS = [
   ["--info", "--surface-page", 4.5, "info text"],
   ["--success", "--surface-muted", 4.5, "success text on a muted surface"],
   ["--danger", "--surface-muted", 4.5, "danger text on a muted surface"],
+  ["--text-inverse-secondary", "--surface-inverse", 4.5, "secondary text on an inverted surface"],
+  ["--text-inverse-muted", "--surface-inverse", 4.5, "muted text on an inverted surface"],
+  ["--success-text", "--success-surface", 4.5, "success status chip"],
+  ["--warning-text", "--warning-surface", 4.5, "warning status chip"],
+  ["--danger-text", "--danger-surface", 4.5, "danger status chip"],
+  ["--info-text", "--info-surface", 4.5, "info status chip"],
+  ["--text-secondary", "--surface-muted", 4.5, "status chip, neutral"],
   ["--border-strong", "--surface-page", 3, "interactive boundary"],
+  ["--border-inverse", "--surface-inverse", 3, "boundary on an inverted surface"],
   ["--info", "--surface-page", 3, "focus indicator"],
   ["--action-primary-bg", "--surface-page", 3, "primary action against the page"]
 ];

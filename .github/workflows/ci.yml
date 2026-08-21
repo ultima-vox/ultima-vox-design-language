@@ -52,3 +52,32 @@ jobs:
 
       - name: Relative Markdown links resolve
         run: node scripts/check-links.mjs
+
+  render:
+    name: Render the example pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci || npm install
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Accessibility in context, horizontal overflow, and a menu that opens.
+      - name: Verify
+        run: npm run verify
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: .artifacts/
+          retention-days: 14

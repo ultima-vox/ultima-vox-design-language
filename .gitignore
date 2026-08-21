@@ -2,6 +2,7 @@ node_modules/
 dist/
 build/
 coverage/
+.artifacts/
 *.log
 npm-debug.log*
 .DS_Store
