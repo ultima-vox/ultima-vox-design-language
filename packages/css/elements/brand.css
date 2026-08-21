@@ -72,7 +72,7 @@
 }
 
 .brand-inverse .brand-tagline {
-  color: color-mix(in srgb, var(--text-inverse) 72%, transparent);
+  color: var(--text-inverse-secondary);
 }
 
 @media (max-width: 640px) {

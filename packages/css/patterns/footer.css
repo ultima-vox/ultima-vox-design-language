@@ -18,6 +18,17 @@
   background: var(--surface-inverse);
   color: var(--text-inverse);
   border-top-color: color-mix(in srgb, var(--text-inverse) 16%, transparent);
+  --text-primary: var(--text-inverse);
+  --text-secondary: var(--text-inverse-secondary);
+  --text-muted: var(--text-inverse-muted);
+  --border-default: var(--border-inverse);
+
+  /*
+   * Inside an inverted scope the page itself is inverted, so anything that
+   * paints itself with the page colour — a neutral action, a card — follows.
+   */
+  --surface-page: var(--surface-inverse);
+  --surface-elevated: var(--surface-inverse);
 }
 
 .footer-inner {
@@ -73,13 +84,13 @@
 }
 
 .footer-inverse .footer-meta {
-  border-top-color: color-mix(in srgb, var(--text-inverse) 16%, transparent);
-  color: color-mix(in srgb, var(--text-inverse) 72%, transparent);
+  border-top-color: var(--border-inverse);
+  color: var(--text-inverse-secondary);
 }
 
 .footer-inverse .navigation-link,
 .footer-inverse .brand-tagline {
-  color: color-mix(in srgb, var(--text-inverse) 72%, transparent);
+  color: var(--text-inverse-secondary);
 }
 
 .footer-inverse .navigation-link:hover {

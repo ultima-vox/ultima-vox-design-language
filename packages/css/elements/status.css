@@ -37,23 +37,23 @@
 }
 
 .status-info {
-  background: color-mix(in srgb, var(--info) 10%, var(--surface-page));
-  color: var(--info);
+  background: var(--info-surface);
+  color: var(--info-text);
 }
 
 .status-success {
-  background: color-mix(in srgb, var(--success) 10%, var(--surface-page));
-  color: var(--success);
+  background: var(--success-surface);
+  color: var(--success-text);
 }
 
 .status-warning {
-  background: color-mix(in srgb, var(--warning) 12%, var(--surface-page));
-  color: var(--warning);
+  background: var(--warning-surface);
+  color: var(--warning-text);
 }
 
 .status-danger {
-  background: color-mix(in srgb, var(--danger) 10%, var(--surface-page));
-  color: var(--danger);
+  background: var(--danger-surface);
+  color: var(--danger-text);
 }
 
 .status-bordered {

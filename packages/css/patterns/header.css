@@ -26,6 +26,7 @@
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,6 +51,12 @@
   align-items: center;
   gap: var(--space-3);
 }
+
+/*
+ * The toggle is the hook a project wires to its own 5 lines of JavaScript.
+ * UVDL owns the state, not the behaviour: the open panel is styled from
+ * aria-expanded, which is the attribute a screen reader reads anyway.
+ */
 
 .header-toggle {
   display: none;
@@ -77,10 +84,48 @@
   .header-toggle {
     display: inline-flex;
   }
+
+  .header-inner:has(.header-toggle[aria-expanded="true"]) .header-navigation {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    display: block;
+    padding: var(--space-4);
+    border-block-start: 1px solid var(--border-default);
+    background: var(--surface-page);
+    box-shadow: var(--shadow-md);
+  }
+
+  .header-navigation .navigation-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+}
+
+/*
+ * An action a project is willing to lose on a phone. The actions region
+ * itself is never hidden: on a narrow screen it holds the menu toggle, and
+ * a header that hides it leaves the page with no navigation at all.
+ */
+
+.header-action-optional {
+  display: inline-flex;
 }
 
 @media (max-width: 640px) {
-  .header-actions {
+  .header-action-optional {
+    display: none;
+  }
+
+  .header-inner {
+    gap: var(--space-2);
+  }
+
+  /*
+   * A phone header has room for the mark and the actions, not for a tagline.
+   */
+  .header-brand .brand-tagline {
     display: none;
   }
 }
